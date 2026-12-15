@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+_site/
+.cache/
+src/_data/assets.json
+
+# Environment & secrets (never commit)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+service-account*.json
+
+# Test & QA artifacts
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+
+# Deploy state
+.deploy-manifest.json
+.ftp-snapshots/
+
+# PHP admin secrets & runtime session/rate-limit storage
+src/php/admin/config.php
+src/php/admin/storage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

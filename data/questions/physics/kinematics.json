@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "subject": "physics",
+  "chapter": "kinematics",
+  "questions": [
+    {
+      "id": "PHY-KIN-000001",
+      "schemaVersion": 1,
+      "type": "mcq_single",
+      "exams": ["jee-main", "neet"],
+      "subject": "physics",
+      "chapter": "kinematics",
+      "topics": ["relative-motion"],
+      "difficulty": 1,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "Two trains $A$ and $B$ of lengths $120\\text{ m}$ and $90\\text{ m}$ are moving in opposite directions on parallel tracks with speeds $72\\text{ km/h}$ and $54\\text{ km/h}$, respectively. How long do they take to completely cross each other?",
+          "options": [
+            { "id": "A", "text": "$4\\text{ s}$" },
+            { "id": "B", "text": "$6\\text{ s}$" },
+            { "id": "C", "text": "$12\\text{ s}$" },
+            { "id": "D", "text": "$42\\text{ s}$" }
+          ]
+        },
+        "hi": {
+          "statement": "समानांतर पटरियों पर विपरीत दिशाओं में चल रही दो रेलगाड़ियाँ $A$ और $B$, जिनकी लंबाइयाँ क्रमशः $120\\text{ m}$ और $90\\text{ m}$ हैं, क्रमशः $72\\text{ km/h}$ और $54\\text{ km/h}$ की चाल से गतिमान हैं। एक-दूसरे को पूरी तरह पार करने में उन्हें कितना समय लगेगा?",
+          "options": [
+            { "id": "A", "text": "$4\\text{ s}$" },
+            { "id": "B", "text": "$6\\text{ s}$" },
+            { "id": "C", "text": "$12\\text{ s}$" },
+            { "id": "D", "text": "$42\\text{ s}$" }
+          ]
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "jee-main" },
+      "timeSeconds": 90,
+      "conceptsTested": ["1D relative velocity", "unit conversion km/h to m/s"],
+      "images": [
+        {
+          "src": "/img/q/PHY-KIN-000001.svg",
+          "alt": "Diagram showing Train A of length 120 m moving right at 72 km/h and Train B of length 90 m moving left at 54 km/h on parallel tracks.",
+          "width": 360,
+          "height": 140
+        }
+      ],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    },
+    {
+      "id": "PHY-KIN-000002",
+      "schemaVersion": 1,
+      "type": "mcq_multi",
+      "exams": ["jee-advanced"],
+      "subject": "physics",
+      "chapter": "kinematics",
+      "topics": ["projectile-motion"],
+      "difficulty": 3,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "A projectile is launched from horizontal ground with speed $u = 20\\text{ m/s}$ at an angle $\\theta = 30^\\circ$ above the horizontal. Taking $g = 10\\text{ m/s}^2$ and neglecting air resistance, which of the following statements are correct?",
+          "options": [
+            { "id": "A", "text": "The maximum height reached by the projectile is $5\\text{ m}$." },
+            { "id": "B", "text": "The total time of flight is $4\\text{ s}$." },
+            { "id": "C", "text": "The speed at the highest point is $10\\sqrt{3}\\text{ m/s}$." },
+            { "id": "D", "text": "The horizontal range on the ground is $20\\text{ m}$." }
+          ]
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "jee-advanced-multi" },
+      "timeSeconds": 150,
+      "conceptsTested": ["projectile time of flight", "maximum height", "horizontal component of velocity"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    },
+    {
+      "id": "PHY-KIN-000003",
+      "schemaVersion": 1,
+      "type": "integer",
+      "exams": ["jee-main", "jee-advanced"],
+      "subject": "physics",
+      "chapter": "kinematics",
+      "topics": ["relative-motion"],
+      "difficulty": 2,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "A boat capable of moving at $5\\text{ m/s}$ in still water crosses a $120\\text{ m}$ wide river flowing uniformly at $3\\text{ m/s}$. If the boatman steers so as to cross along the shortest path (zero downstream drift), find the time taken in seconds (integer)."
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "jee-advanced-integer" },
+      "timeSeconds": 120,
+      "conceptsTested": ["river-boat shortest path", "vector decomposition"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    },
+    {
+      "id": "PHY-KIN-000004",
+      "schemaVersion": 1,
+      "type": "numerical",
+      "exams": ["jee-main"],
+      "subject": "physics",
+      "chapter": "kinematics",
+      "topics": ["motion-in-1d"],
+      "difficulty": 2,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "A car travels along a straight highway, covering the first half of the total distance at a constant speed of $40\\text{ km/h}$ and the second half at $65\\text{ km/h}$. Calculate its average speed in $\\text{km/h}$ (round to two decimal places)."
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "jee-main" },
+      "timeSeconds": 90,
+      "conceptsTested": ["average speed over equal distances", "harmonic mean"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    },
+    {
+      "id": "PHY-KIN-000005",
+      "schemaVersion": 1,
+      "type": "paragraph",
+      "exams": ["jee-advanced"],
+      "subject": "physics",
+      "chapter": "kinematics",
+      "topics": ["motion-in-1d"],
+      "difficulty": 3,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "paragraphText": "A particle starts from rest at the origin $x = 0$ at $t = 0$ and moves along the $x$-axis with time-varying acceleration $a(t) = (6t - 2)\\text{ m/s}^2$, where $t$ is in seconds.",
+          "statement": "What is the net displacement of the particle from $t = 0$ to $t = 2\\text{ s}$?",
+          "options": [
+            { "id": "A", "text": "$2\\text{ m}$" },
+            { "id": "B", "text": "$4\\text{ m}$" },
+            { "id": "C", "text": "$6\\text{ m}$" },
+            { "id": "D", "text": "$8\\text{ m}$" }
+          ]
+        }
+      },
+      "paragraphId": "PARA-PHY-KIN-01",
+      "marking": { "ref": "jee-advanced-single" },
+      "timeSeconds": 120,
+      "conceptsTested": ["kinematics using integration", "displacement vs time"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    }
+  ]
+}

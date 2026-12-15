@@ -1,0 +1,13 @@
+---
+pagination:
+  data: nav.chaptersFlat
+  size: 1
+  alias: ch
+layout: practice.njk
+permalink: "/{{ ch.subjectId }}/{{ ch.chapterId }}/practice/"
+eleventyComputed:
+  title: "Practice: {{ ch.chapterName }} ({{ ch.subjectName }})"
+  practiceSubject: "{{ ch.subjectId }}"
+  practiceChapter: "{{ ch.chapterId }}"
+  practiceMode: "chapter"
+---

@@ -1,0 +1,96 @@
+rules_version = '2';
+
+// Production Firestore Security Rules for Shivam Explains
+// - Default deny everywhere
+// - Strictly owner-only access under users/{uid}
+// - Field validation & size caps to protect Spark free-tier storage/quotas
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isValidString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isValidProfile(data) {
+      return data.keys().hasOnly([
+        'uid', 'displayName', 'email', 'photoURL',
+        'targetExams', 'preferredLang', 'examYear', 'dailyGoal',
+        'consentAcceptedAt', 'updatedAt'
+      ])
+      && (!('uid' in data) || data.uid == request.auth.uid)
+      && (!('displayName' in data) || isValidString(data.displayName, 120))
+      && (!('email' in data) || isValidString(data.email, 254))
+      && (!('photoURL' in data) || isValidString(data.photoURL, 512))
+      && (!('preferredLang' in data) || data.preferredLang in ['en', 'hi'])
+      && (!('targetExams' in data) || (data.targetExams is list && data.targetExams.size() <= 15))
+      && (!('examYear' in data) || (data.examYear is int && data.examYear >= 2020 && data.examYear <= 2050))
+      && (!('dailyGoal' in data) || (data.dailyGoal is int && data.dailyGoal >= 1 && data.dailyGoal <= 500))
+      && (!('updatedAt' in data) || data.updatedAt is number);
+    }
+
+    function isValidProgress(data, questionId) {
+      return data.keys().hasOnly([
+        'questionId', 'subject', 'chapter', 'attempted', 'correct',
+        'attemptsCount', 'timeSpentSec', 'bookmarked', 'note', 'srs', 'updatedAt'
+      ])
+      && data.questionId == questionId
+      && isValidString(data.questionId, 40)
+      && isValidString(data.subject, 60)
+      && isValidString(data.chapter, 80)
+      && data.attempted is bool
+      && data.correct is bool
+      && data.attemptsCount is int && data.attemptsCount >= 0 && data.attemptsCount <= 10000
+      && data.timeSpentSec is number && data.timeSpentSec >= 0 && data.timeSpentSec <= 86400
+      && data.bookmarked is bool
+      && isValidString(data.note, 1000)
+      && data.updatedAt is number;
+    }
+
+    function isValidTestSummary(data, testId) {
+      return data.keys().hasOnly([
+        'attemptId', 'mode', 'examId', 'score', 'maxScore',
+        'accuracyPct', 'submittedAt', 'updatedAt'
+      ])
+      && data.attemptId == testId
+      && isValidString(data.attemptId, 64)
+      && isValidString(data.mode, 32)
+      && data.score is number
+      && data.maxScore is number && data.maxScore >= 0
+      && data.accuracyPct is number && data.accuracyPct >= 0 && data.accuracyPct <= 100
+      && data.submittedAt is number
+      && data.updatedAt is number;
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId) && isValidProfile(request.resource.data);
+      allow delete: if isOwner(userId);
+
+      match /progress/{questionId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidProgress(request.resource.data, questionId);
+        allow delete: if isOwner(userId);
+      }
+
+      match /tests/{testId} {
+        allow read: if isOwner(userId);
+        allow create, update: if isOwner(userId) && isValidTestSummary(request.resource.data, testId);
+        allow delete: if isOwner(userId);
+      }
+
+      match /streaks/{docId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId) && request.resource.data.keys().size() <= 10;
+      }
+    }
+
+    // Explicit default deny for all other paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

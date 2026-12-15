@@ -1,0 +1,49 @@
+{% from "partials/icons.njk" import icon %}
+<header class="site-header no-print">
+  <div class="container">
+    <div class="header-inner">
+      <div class="actions-row">
+        <button
+          type="button"
+          class="icon-btn nav-menu-btn"
+          id="nav-drawer-open"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="site-sidebar"
+        >
+          {{ icon('menu', 18) }}
+        </button>
+        <a href="/" class="brand">
+          <span class="brand__mark" aria-hidden="true">SE</span>
+          <span class="brand__text">Shivam Explains</span>
+        </a>
+      </div>
+
+      <div class="header-controls">
+        <button type="button" class="icon-btn search-open-btn" id="search-open" aria-label="Search notes and chapters (/ or Ctrl+K)" title="Search (/ or Ctrl+K)">
+          {{ icon('search', 17) }}
+          <span class="search-open__label">Search notes...</span>
+          <kbd class="kbd-hint">/</kbd>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme" title="Theme">
+          {{ icon('sun', 17) }}
+        </button>
+        <button type="button" class="icon-btn compact-hide" id="font-dec" aria-label="Decrease text size" title="Smaller text">A-</button>
+        <button type="button" class="icon-btn compact-hide" id="font-inc" aria-label="Increase text size" title="Larger text">A+</button>
+        <button type="button" class="btn btn--primary" id="auth-trigger" aria-haspopup="dialog" style="white-space: nowrap;">
+          Sign in
+        </button>
+      </div>
+    </div>
+
+    <nav class="exam-bar" aria-label="Exams switcher">
+      {% for ex in taxonomy.exams %}
+        <a
+          href="/{{ ex.id }}/"
+          class="exam-pill"
+          {% if page.url.startsWith('/' + ex.id + '/') %}aria-current="page"{% endif %}
+        >{{ ex.shortName }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

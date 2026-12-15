@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "subject": "physics",
+  "chapter": "quantum-mechanics",
+  "questions": [
+    {
+      "id": "PHY-QNT-000001",
+      "schemaVersion": 1,
+      "type": "mcq_single",
+      "exams": ["csir-net-physical"],
+      "subject": "physics",
+      "chapter": "quantum-mechanics",
+      "topics": ["operators-and-commutators"],
+      "difficulty": 3,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "A one-dimensional quantum harmonic oscillator of angular frequency $\\omega$ is prepared in the normalized state $|\\psi\\rangle = \\frac{1}{\\sqrt{5}}|0\\rangle + \\frac{2}{\\sqrt{5}}|2\\rangle$, where $|n\\rangle$ are orthonormal energy eigenstates. What is the expectation value $\\langle \\psi | H | \\psi \\rangle$ of the Hamiltonian?",
+          "options": [
+            { "id": "A", "text": "$1.5\\hbar\\omega$" },
+            { "id": "B", "text": "$2.1\\hbar\\omega$" },
+            { "id": "C", "text": "$2.5\\hbar\\omega$" },
+            { "id": "D", "text": "$3.0\\hbar\\omega$" }
+          ]
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "csir-part-c" },
+      "timeSeconds": 120,
+      "conceptsTested": ["harmonic oscillator energy spectrum", "expectation value in superposition"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    }
+  ]
+}

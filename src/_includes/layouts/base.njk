@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="{{ language or 'en' }}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% if title %}{{ title }} | {{ site.name }}{% else %}{{ site.name }} — {{ site.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ description or site.tagline }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <meta name="theme-color" content="#2557d6">
+
+  {% if language == 'hi' and translationOf %}
+    <link rel="alternate" hreflang="hi" href="{{ site.url }}{{ page.url }}">
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ translationOf }}">
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ translationOf }}">
+  {% elif hindiVersion %}
+    <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.url }}">
+    <link rel="alternate" hreflang="hi" href="{{ site.url }}{{ hindiVersion }}">
+    <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url }}">
+  {% endif %}
+
+  <meta property="og:type" content="{% if layout == 'note.njk' %}article{% else %}website{% endif %}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or site.tagline }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  {# Safe public runtime configuration read by src/js/config/runtime.js #}
+  <meta name="se-config" content="{{ { environment: site.env, apiBaseUrl: site.apiBaseUrl, firebase: site.firebase } | jsonStringify | escape }}">
+
+  {# Prevent flash of wrong theme / font-scale before paint #}
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('se_theme');
+        if (!t && window.matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+        if (t) document.documentElement.setAttribute('data-theme', t);
+        var fs = localStorage.getItem('se_font_scale');
+        if (fs) document.documentElement.style.setProperty('--font-scale', fs);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="{% assetUrl 'tokens.css' %}">
+  <link rel="stylesheet" href="{% assetUrl 'base.css' %}">
+  <link rel="stylesheet" href="{% assetUrl 'components.css' %}">
+  {% if hasPractice %}
+    <link rel="stylesheet" href="{% assetUrl 'practice.css' %}">
+  {% endif %}
+  {% if hasMath or hasPractice %}
+    <link rel="stylesheet" href="/assets/katex/katex.min.css">
+  {% endif %}
+  <link rel="stylesheet" href="{% assetUrl 'print.css' %}" media="print">
+
+  {% include "partials/seo-schema.njk" %}
+</head>
+<body>
+  {% if layout == 'note.njk' %}
+    <div id="read-progress-bar" class="read-progress no-print" aria-hidden="true"></div>
+  {% endif %}
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  {% include "partials/header.njk" %}
+
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+
+  <div class="container shell-grid {{ gridClass or 'shell-grid--with-sidebar' }}">
+    {% if not hideSidebar %}
+      <aside id="site-sidebar" class="sidebar no-print" aria-label="Syllabus navigation">
+        <div class="drawer-header">
+          <strong>Navigation</strong>
+          <button type="button" class="icon-btn" id="nav-drawer-close" aria-label="Close navigation menu">✕</button>
+        </div>
+        {% include "partials/sidebar.njk" %}
+      </aside>
+    {% endif %}
+
+    <main id="main-content" tabindex="-1">
+      {{ content | safe }}
+    </main>
+
+    {% if rightRailHtml %}
+      {{ rightRailHtml | safe }}
+    {% endif %}
+  </div>
+
+  {% include "partials/footer.njk" %}
+  {% if not hasPractice %}
+    {% from "partials/icons.njk" import icon %}
+    <nav class="mobile-bottom-nav no-print" aria-label="Primary mobile navigation">
+      <a href="/" {% if page.url == '/' %}aria-current="page"{% endif %}>
+        {{ icon('home', 19) }}
+        <span>Home</span>
+      </a>
+      <a href="/roadmaps/" {% if page.url.startsWith('/roadmaps/') %}aria-current="page"{% endif %}>
+        {{ icon('grid', 19) }}
+        <span>Roadmaps</span>
+      </a>
+      <a href="/physics/kinematics/" {% if layout == 'note.njk' or page.url.startsWith('/formula-sheets/') %}aria-current="page"{% endif %}>
+        {{ icon('book', 19) }}
+        <span>Notes</span>
+      </a>
+      <a href="/mock/" {% if page.url == '/mock/' or page.url == '/pyq/' %}aria-current="page"{% endif %}>
+        {{ icon('target', 19) }}
+        <span>Practice</span>
+      </a>
+      <a href="/profile/" {% if page.url == '/profile/' or page.url == '/bookmarks/' %}aria-current="page"{% endif %}>
+        {{ icon('user', 19) }}
+        <span>Profile</span>
+      </a>
+    </nav>
+  {% endif %}
+  {% include "partials/auth-modal.njk" %}
+
+  <dialog id="search-dialog" class="se-dialog" aria-labelledby="search-dialog-title">
+    <div class="actions-row" style="justify-content: space-between; margin-bottom: 0.75rem;">
+      <h2 id="search-dialog-title" style="margin: 0;">Search Notes &amp; Chapters</h2>
+      <button type="button" class="icon-btn" id="search-dialog-close" aria-label="Close search">✕</button>
+    </div>
+    <label for="search-input" class="sr-only">Search query</label>
+    <input type="search" id="search-input" placeholder="Type chapter, formula, or topic (e.g. relative velocity)..." style="width: 100%;">
+    <div id="search-results" style="margin-top: 1rem;"></div>
+  </dialog>
+
+  <div id="sw-toast" class="toast no-print" role="status" aria-live="polite" hidden>
+    <span>New content or update available.</span>
+    <button type="button" class="btn btn--primary" id="sw-reload-btn">Refresh</button>
+  </div>
+
+  <script type="module" src="{% assetUrl 'app.js' %}"></script>
+  {% if hasPractice %}
+    <script type="module" src="{% assetUrl 'practice-ui.js' %}"></script>
+  {% endif %}
+  {% if hasProfile %}
+    <script type="module" src="{% assetUrl 'profile-ui.js' %}"></script>
+  {% endif %}
+
+  {% if site.analytics.provider == 'cloudflare' and site.analytics.token %}
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"{{ site.analytics.token }}"}'></script>
+  {% endif %}
+</body>
+</html>

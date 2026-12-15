@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "gate-cs",
+  "name": "GATE Computer Science & Information Technology (CS)",
+  "shortName": "GATE CS",
+  "durationMinutes": 180,
+  "totalMarks": 100,
+  "verificationNote": "UNVERIFIED — Verify 1-mark and 2-mark distributions and MSQ/NAT negative marking rules against the latest GATE Information Brochure.",
+  "officialSourceUrl": "https://gate2026.iitg.ac.in/",
+  "lastVerified": "2026-12-02",
+  "allowedTools": {
+    "virtualCalculator": true,
+    "roughPad": true,
+    "periodicTable": false
+  },
+  "markingSchemes": {
+    "gate-mcq-1": {
+      "correct": 1,
+      "incorrect": -0.3333,
+      "unattempted": 0,
+      "partial": { "mode": "none" }
+    },
+    "gate-mcq-2": {
+      "correct": 2,
+      "incorrect": -0.6667,
+      "unattempted": 0,
+      "partial": { "mode": "none" }
+    },
+    "gate-msq-nat-1": {
+      "correct": 1,
+      "incorrect": 0,
+      "unattempted": 0,
+      "partial": { "mode": "none" }
+    },
+    "gate-msq-nat-2": {
+      "correct": 2,
+      "incorrect": 0,
+      "unattempted": 0,
+      "partial": { "mode": "none" }
+    }
+  },
+  "sections": [
+    {
+      "id": "gate-cs-core-1",
+      "name": "Core CS — 1 Mark Questions",
+      "subject": "computer-science",
+      "questionCount": 25,
+      "maxAttempt": 25,
+      "questionTypes": ["mcq_single", "msq", "nat"],
+      "markingSchemeRef": "gate-msq-nat-1"
+    },
+    {
+      "id": "gate-cs-core-2",
+      "name": "Core CS — 2 Mark Questions",
+      "subject": "computer-science",
+      "questionCount": 30,
+      "maxAttempt": 30,
+      "questionTypes": ["mcq_single", "msq", "nat"],
+      "markingSchemeRef": "gate-msq-nat-2"
+    }
+  ]
+}

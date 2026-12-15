@@ -1,0 +1,49 @@
+{# Structured JSON-LD for Breadcrumbs and LearningResource/Article #}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ site.url }}/"
+    }{% if subject %},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "{{ subject | capitalize }}",
+      "item": "{{ site.url }}/formula-sheets/{{ subject }}/"
+    }{% endif %}{% if chapter %},
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "{{ title | escape }}",
+      "item": "{{ site.url }}{{ page.url }}"
+    }{% endif %}
+  ]
+}
+</script>
+{% if layout == 'note.njk' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Article", "LearningResource"],
+  "headline": {{ title | jsonStringify | safe }},
+  "inLanguage": {{ (language or 'en') | jsonStringify | safe }},
+  "educationalLevel": {{ (level or 'intermediate') | jsonStringify | safe }},
+  "author": {
+    "@type": "Person",
+    "name": {{ (author or 'Shivam') | jsonStringify | safe }}
+  },
+  "dateModified": {{ (lastReviewed or page.date | isoDate) | jsonStringify | safe }},
+  "publisher": {
+    "@type": "Organization",
+    "name": "Shivam Explains",
+    "url": {{ site.url | jsonStringify | safe }}
+  },
+  "mainEntityOfPage": {{ (site.url + page.url) | jsonStringify | safe }}
+}
+</script>
+{% endif %}

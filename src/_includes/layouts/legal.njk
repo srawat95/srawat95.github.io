@@ -1,0 +1,14 @@
+---
+layout: base.njk
+gridClass: shell-grid--with-sidebar
+---
+<article class="legal-doc">
+  <h1>{{ title }}</h1>
+  {% if needsLegalReview %}
+    <div class="callout callout--warning">
+      <p class="callout__title">Draft Template — Needs Legal Review</p>
+      <p>This policy template is provided as an operational starting point and must be reviewed by qualified legal counsel before commercial or large-scale launch.</p>
+    </div>
+  {% endif %}
+  {{ content | safe }}
+</article>

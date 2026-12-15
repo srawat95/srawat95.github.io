@@ -1,0 +1,81 @@
+<nav aria-label="Chapters and study tools navigation" id="sidebar-nav">
+  <div class="sidebar-exam-box">
+    <label for="sidebar-exam-select" class="nav-group__title" style="display: block; margin-top: 0;">Target Exam</label>
+    <select id="sidebar-exam-select" style="width: 100%; margin-bottom: 0.5rem;">
+      <option value="all">All Exams</option>
+      {% for ex in taxonomy.exams %}
+        <option value="{{ ex.id }}">{{ ex.name }}</option>
+      {% endfor %}
+    </select>
+    <a id="sidebar-exam-overview-link" href="/" class="btn" style="width: 100%; margin-bottom: 0.5rem;" hidden>
+      Exam Pattern &amp; Syllabus
+    </a>
+  </div>
+
+  <div class="nav-group__title">Subjects &amp; Chapters</div>
+  {% for subj in nav.subjects %}
+    <details class="nav-subject-group" open data-subject-id="{{ subj.id }}">
+      <summary class="nav-group__summary">{{ subj.name }}</summary>
+      <ul class="nav-list">
+        {% for ch in subj.chapters %}
+          <li
+            class="nav-chapter-row"
+            data-exams="{{ ch.exams | join(',') }}"
+            {% if page.url == ch.noteUrl or page.url == ch.practiceUrl %}data-current-chapter="true"{% endif %}
+          >
+            <a
+              href="{{ ch.chapterUrl }}"
+              class="nav-chapter-link"
+              {% if page.url == ch.chapterUrl %}aria-current="page"{% endif %}
+            >{{ ch.name }}</a>
+            <a
+              href="{{ ch.practiceUrl }}"
+              class="nav-practice-chip"
+              aria-label="Practice {{ ch.name }}"
+              {% if page.url == ch.practiceUrl %}aria-current="page"{% endif %}
+            >Practice</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endfor %}
+
+  <h2 class="nav-group__title">Roadmaps</h2>
+  <ul class="nav-list">
+    <li>
+      <a href="/roadmaps/" {% if page.url == '/roadmaps/' %}aria-current="page"{% endif %}>
+        All Exam Roadmaps
+      </a>
+    </li>
+    {% for ex in taxonomy.exams %}
+      <li>
+        <a
+          href="/roadmaps/{{ ex.id }}/"
+          data-roadmap-nav="{{ ex.id }}"
+          {% if page.url == '/roadmaps/' + ex.id + '/' %}aria-current="page"{% endif %}
+        >{{ ex.shortName }} Roadmap</a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  <h2 class="nav-group__title">Practice &amp; Revision</h2>
+  <ul class="nav-list">
+    <li><a id="sidebar-pyq-link" href="/pyq/" {% if page.url == '/pyq/' %}aria-current="page"{% endif %}>PYQ Archive</a></li>
+    <li><a id="sidebar-mock-link" href="/mock/" {% if page.url == '/mock/' %}aria-current="page"{% endif %}>Mock Test Builder</a></li>
+    <li><a href="/formula-sheets/" {% if page.url.startsWith('/formula-sheets/') %}aria-current="page"{% endif %}>Formula Sheets</a></li>
+  </ul>
+
+  <h2 class="nav-group__title">My Study Space</h2>
+  <ul class="nav-list">
+    <li><a href="/bookmarks/" {% if page.url == '/bookmarks/' %}aria-current="page"{% endif %}>Bookmarks &amp; Mistake Review</a></li>
+    <li><a href="/profile/" {% if page.url == '/profile/' %}aria-current="page"{% endif %}>Profile &amp; Settings</a></li>
+  </ul>
+
+  <div class="compact-display-tools">
+    <h2 class="nav-group__title">Text Size</h2>
+    <div class="actions-row">
+      <button type="button" class="btn" id="drawer-font-dec" aria-label="Decrease text size">A-</button>
+      <button type="button" class="btn" id="drawer-font-inc" aria-label="Increase text size">A+</button>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,17 @@
+---
+title: "Formula Sheets by Subject"
+permalink: "/formula-sheets/"
+---
+<h1>Formula Sheets</h1>
+<p>Quick-revision, print-friendly formula sheets organized by subject and chapter.</p>
+<div class="card-grid">
+  {% for subj in taxonomy.subjects %}
+    <article class="card">
+      <div>
+        <h3>{{ subj.name }}</h3>
+        <p>{{ subj.chapters.length }} chapter(s)</p>
+      </div>
+      <a href="/formula-sheets/{{ subj.id }}/" class="btn btn--primary">Open {{ subj.name }}</a>
+    </article>
+  {% endfor %}
+</div>

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "jee-main",
+  "name": "JEE Main (B.E./B.Tech Paper 1)",
+  "shortName": "JEE Main",
+  "durationMinutes": 180,
+  "totalMarks": 300,
+  "verificationNote": "UNVERIFIED — Verify optional-question rules, total questions, and negative marking for numerical questions against the latest NTA JEE Main Information Bulletin.",
+  "officialSourceUrl": "https://jeemain.nta.ac.in/",
+  "lastVerified": "2026-12-02",
+  "allowedTools": {
+    "virtualCalculator": false,
+    "roughPad": true,
+    "periodicTable": false
+  },
+  "markingSchemes": {
+    "jee-main": {
+      "correct": 4,
+      "incorrect": -1,
+      "unattempted": 0,
+      "partial": { "mode": "none" }
+    }
+  },
+  "sections": [
+    {
+      "id": "phy-sec-a",
+      "name": "Physics — Section A (MCQ)",
+      "subject": "physics",
+      "questionCount": 20,
+      "maxAttempt": 20,
+      "questionTypes": ["mcq_single", "assertion_reason", "match", "true_false"],
+      "markingSchemeRef": "jee-main"
+    },
+    {
+      "id": "phy-sec-b",
+      "name": "Physics — Section B (Numerical)",
+      "subject": "physics",
+      "questionCount": 5,
+      "maxAttempt": 5,
+      "questionTypes": ["numerical", "integer", "fill_blank"],
+      "markingSchemeRef": "jee-main"
+    },
+    {
+      "id": "chm-sec-a",
+      "name": "Chemistry — Section A (MCQ)",
+      "subject": "chemistry",
+      "questionCount": 20,
+      "maxAttempt": 20,
+      "questionTypes": ["mcq_single", "assertion_reason", "match", "true_false"],
+      "markingSchemeRef": "jee-main"
+    },
+    {
+      "id": "chm-sec-b",
+      "name": "Chemistry — Section B (Numerical)",
+      "subject": "chemistry",
+      "questionCount": 5,
+      "maxAttempt": 5,
+      "questionTypes": ["numerical", "integer", "fill_blank"],
+      "markingSchemeRef": "jee-main"
+    }
+  ]
+}

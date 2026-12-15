@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shivamexplains.com/schemas/exam.schema.json",
+  "title": "Shivam Explains Exam Configuration",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "shortName",
+    "durationMinutes",
+    "totalMarks",
+    "sections",
+    "markingSchemes",
+    "allowedTools",
+    "officialSourceUrl",
+    "lastVerified",
+    "verificationNote"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "name": { "type": "string", "minLength": 2 },
+    "shortName": { "type": "string", "minLength": 2 },
+    "durationMinutes": { "type": "integer", "minimum": 1 },
+    "totalMarks": { "type": "number", "minimum": 1 },
+    "verificationNote": { "type": "string", "minLength": 10 },
+    "officialSourceUrl": { "type": "string", "format": "uri" },
+    "lastVerified": { "type": "string", "format": "date" },
+    "allowedTools": {
+      "type": "object",
+      "required": ["virtualCalculator", "roughPad"],
+      "additionalProperties": false,
+      "properties": {
+        "virtualCalculator": { "type": "boolean" },
+        "roughPad": { "type": "boolean" },
+        "periodicTable": { "type": "boolean" }
+      }
+    },
+    "markingSchemes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["correct", "incorrect", "unattempted"],
+        "additionalProperties": false,
+        "properties": {
+          "correct": { "type": "number" },
+          "incorrect": { "type": "number" },
+          "unattempted": { "type": "number" },
+          "partial": {
+            "type": "object",
+            "required": ["mode"],
+            "additionalProperties": false,
+            "properties": {
+              "mode": { "type": "string", "enum": ["none", "jee_adv_proportional", "proportional"] },
+              "perCorrectOption": { "type": "number" },
+              "zeroIfAnyWrong": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "subject",
+          "questionCount",
+          "maxAttempt",
+          "questionTypes",
+          "markingSchemeRef"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "name": { "type": "string", "minLength": 2 },
+          "subject": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "questionCount": { "type": "integer", "minimum": 1 },
+          "maxAttempt": { "type": "integer", "minimum": 1 },
+          "durationMinutes": { "type": "integer", "minimum": 1 },
+          "questionTypes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "mcq_single",
+                "mcq_multi",
+                "integer",
+                "numerical",
+                "nat",
+                "msq",
+                "assertion_reason",
+                "match",
+                "paragraph",
+                "true_false",
+                "fill_blank"
+              ]
+            }
+          },
+          "markingSchemeRef": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+/* ==========================================================================
+   Shivam Explains — Design System Tokens (v2 Calm Academic)
+   Light, Dark & High-Contrast themes | 4/8px spacing | Accessible subjects
+   Breakpoints (reference):
+     sm: 360px (budget Android baseline, verified at 320px)
+     md: 768px (tablet / large mobile bottom-sheet cutoff)
+     lg: 960px (desktop sidebar + header exam bar)
+     xl: 1280px (desktop + sticky TOC rail)
+   ========================================================================== */
+:root {
+  /* Typography */
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-scale: 1;
+
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.375rem;   /* 22px */
+  --text-2xl: 1.75rem;   /* 28px */
+  --measure: 68ch;       /* Optimal 60-75 char reading column */
+
+  /* 4/8px Spacing Scale */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows & Gradients */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+  --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.16);
+  --hero-glow: radial-gradient(ellipse 85% 42% at 50% -8%, rgba(37, 87, 214, 0.09), transparent);
+  --primary-grad: linear-gradient(135deg, #2557d6 0%, #3b6ff2 100%);
+
+  /* Layout & Touch Targets */
+  --header-h: 56px;
+  --bottom-nav-h: 62px;
+  --sidebar-w: 260px;
+  --toc-w: 224px;
+  --touch-min: 44px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Light Theme Palette (WCAG AA/AAA verified pairings) */
+  --bg: #f6f8fc;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eff3fa;
+  --bg-glass: rgba(255, 255, 255, 0.88);
+  --text: #0f172a;
+  --text-muted: #475569;
+  --icon: #64748b;              /* 4.76:1 grey against #ffffff */
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  --primary: #2557d6;           /* 5.75:1 against #ffffff */
+  --primary-hover: #1d44b0;
+  --primary-contrast: #ffffff;
+  --accent-bg: #eef4ff;
+  --roadmap-fill: #bfdbfe;      /* 12.8:1 against #111827 */
+
+  --success: #15803d;           /* 5.1:1 against #ffffff */
+  --success-bg: #dcfce7;
+  --warning: #92400e;           /* 7.0:1 against #fef3c7 */
+  --warning-bg: #fef3c7;
+  --danger: #b91c1c;            /* 6.4:1 against #ffffff */
+  --danger-bg: #fee2e2;
+  --info: #075985;              /* 7.5:1 against #e0f2fe */
+  --info-bg: #e0f2fe;
+  --purple: #6d28d9;
+  --purple-bg: #ede9fe;
+
+  /* Accessible Subject Accents */
+  --subj-physics: #1d4ed8;
+  --subj-physics-bg: #eff6ff;
+  --subj-chemistry: #0f766e;
+  --subj-chemistry-bg: #f0fdfa;
+  --subj-maths: #6d28d9;
+  --subj-maths-bg: #f5f3ff;
+  --subj-biology: #15803d;
+  --subj-biology-bg: #f0fdf4;
+  --subj-cs: #9a3412;
+  --subj-cs-bg: #fff7ed;
+}
+
+[data-theme='dark'] {
+  --bg: #080d1a;
+  --bg-elevated: #0f172a;
+  --bg-subtle: #182338;
+  --bg-glass: rgba(15, 23, 42, 0.88);
+  --text: #f3f4f6;
+  --text-muted: #cbd5e1;
+  --icon: #94a3b8;
+  --border: #233048;
+  --border-strong: #374a6b;
+
+  --primary: #6b9eff;           /* 6.8:1 against #0b1120 */
+  --primary-hover: #93b8ff;
+  --primary-contrast: #0b1120;
+  --accent-bg: #172554;
+  --roadmap-fill: #1e3a8a;
+  --hero-glow: radial-gradient(ellipse 85% 42% at 50% -8%, rgba(107, 158, 255, 0.14), transparent);
+  --primary-grad: linear-gradient(135deg, #4f86f7 0%, #7aa7ff 100%);
+
+  --success: #4ade80;
+  --success-bg: #052e16;
+  --warning: #fbbf24;
+  --warning-bg: #451a03;
+  --danger: #f87171;
+  --danger-bg: #450a0a;
+  --info: #38bdf8;
+  --info-bg: #082f49;
+  --purple: #c4b5fd;
+  --purple-bg: #2e1065;
+
+  --subj-physics: #93c5fd;
+  --subj-physics-bg: #172554;
+  --subj-chemistry: #5eead4;
+  --subj-chemistry-bg: #042f2e;
+  --subj-maths: #c4b5fd;
+  --subj-maths-bg: #2e1065;
+  --subj-biology: #86efac;
+  --subj-biology-bg: #052e16;
+  --subj-cs: #fdba74;
+  --subj-cs-bg: #431407;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 20px -4px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 36px -8px rgba(0, 0, 0, 0.6);
+}
+
+[data-theme='high-contrast'] {
+  --bg: #000000;
+  --bg-elevated: #0d0d0d;
+  --bg-subtle: #1a1a1a;
+  --bg-glass: #0d0d0d;
+  --text: #ffffff;
+  --text-muted: #fde047;
+  --icon: #d1d5db;
+  --border: #ffffff;
+  --border-strong: #ffffff;
+
+  --primary: #38bdf8;
+  --primary-hover: #7dd3fc;
+  --primary-contrast: #000000;
+  --accent-bg: #001f3f;
+  --roadmap-fill: #003366;
+  --hero-glow: none;
+  --primary-grad: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
+
+  --success: #4ade80;
+  --success-bg: #002910;
+  --warning: #fde047;
+  --warning-bg: #2e2400;
+  --danger: #ff6b6b;
+  --danger-bg: #3b0000;
+  --info: #7dd3fc;
+  --info-bg: #002233;
+  --purple: #e9d5ff;
+  --purple-bg: #240046;
+
+  --subj-physics: #7dd3fc;
+  --subj-physics-bg: #001f3f;
+  --subj-chemistry: #5eead4;
+  --subj-chemistry-bg: #002b28;
+  --subj-maths: #e9d5ff;
+  --subj-maths-bg: #240046;
+  --subj-biology: #4ade80;
+  --subj-biology-bg: #002910;
+  --subj-cs: #fde047;
+  --subj-cs-bg: #2e2400;
+}
+
+@view-transition {
+  navigation: auto;
+}

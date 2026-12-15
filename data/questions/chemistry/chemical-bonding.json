@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "subject": "chemistry",
+  "chapter": "chemical-bonding",
+  "questions": [
+    {
+      "id": "CHM-BND-000001",
+      "schemaVersion": 1,
+      "type": "assertion_reason",
+      "exams": ["neet"],
+      "subject": "chemistry",
+      "chapter": "chemical-bonding",
+      "topics": ["vsepr-hybridization"],
+      "difficulty": 2,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "Read the Assertion (A) and Reason (R) carefully and choose the correct option.",
+          "assertion": "The net dipole moment of $\\ce{NH3}$ is significantly greater than that of $\\ce{NF3}$.",
+          "reason": "In $\\ce{NH3}$, the orbital dipole due to the lone pair and the resultant of the three $\\ce{N-H}$ bond dipoles point in the same direction, whereas in $\\ce{NF3}$ they oppose each other.",
+          "options": [
+            { "id": "A", "text": "Both (A) and (R) are true, and (R) is the correct explanation of (A)." },
+            { "id": "B", "text": "Both (A) and (R) are true, but (R) is NOT the correct explanation of (A)." },
+            { "id": "C", "text": "(A) is true, but (R) is false." },
+            { "id": "D", "text": "(A) is false, but (R) is true." }
+          ]
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "neet" },
+      "timeSeconds": 60,
+      "conceptsTested": ["vector addition of bond dipoles", "lone pair orbital dipole"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    },
+    {
+      "id": "CHM-BND-000002",
+      "schemaVersion": 1,
+      "type": "match",
+      "exams": ["neet", "jee-main"],
+      "subject": "chemistry",
+      "chapter": "chemical-bonding",
+      "topics": ["vsepr-hybridization"],
+      "difficulty": 2,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "Match each species in List-I with its molecular geometry predicted by VSEPR theory in List-II.",
+          "matchColumns": {
+            "left": [
+              { "id": "P", "text": "$\\ce{SF4}$" },
+              { "id": "Q", "text": "$\\ce{XeF4}$" },
+              { "id": "R", "text": "$\\ce{ClF3}$" },
+              { "id": "S", "text": "$\\ce{ICl2-}$" }
+            ],
+            "right": [
+              { "id": "1", "text": "Square planar" },
+              { "id": "2", "text": "See-saw" },
+              { "id": "3", "text": "Linear" },
+              { "id": "4", "text": "T-shaped" }
+            ]
+          },
+          "options": [
+            { "id": "A", "text": "P-2, Q-1, R-4, S-3" },
+            { "id": "B", "text": "P-1, Q-2, R-4, S-3" },
+            { "id": "C", "text": "P-2, Q-1, R-3, S-4" },
+            { "id": "D", "text": "P-4, Q-1, R-2, S-3" }
+          ]
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "neet" },
+      "timeSeconds": 90,
+      "conceptsTested": ["steric number", "lone-pair placement in trigonal bipyramidal and octahedral geometries"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    },
+    {
+      "id": "CHM-BND-000003",
+      "schemaVersion": 1,
+      "type": "true_false",
+      "exams": ["jee-main", "neet"],
+      "subject": "chemistry",
+      "chapter": "chemical-bonding",
+      "topics": ["molecular-orbital-theory"],
+      "difficulty": 1,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "According to Molecular Orbital Theory (MOT), the $\\ce{B2}$ molecule is paramagnetic in its ground electronic state.",
+          "options": [
+            { "id": "TRUE", "text": "True" },
+            { "id": "FALSE", "text": "False" }
+          ]
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "jee-main" },
+      "timeSeconds": 45,
+      "conceptsTested": ["s-p mixing in light homonuclear diatomics", "Hund's rule in degenerate pi MOs"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    },
+    {
+      "id": "CHM-BND-000004",
+      "schemaVersion": 1,
+      "type": "fill_blank",
+      "exams": ["neet", "jee-main"],
+      "subject": "chemistry",
+      "chapter": "chemical-bonding",
+      "topics": ["molecular-orbital-theory"],
+      "difficulty": 2,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "Using Molecular Orbital Theory, the bond order of the $\\ce{N2+}$ molecular ion is ____."
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "jee-main" },
+      "timeSeconds": 60,
+      "conceptsTested": ["bond order calculation from MO configuration"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    }
+  ]
+}

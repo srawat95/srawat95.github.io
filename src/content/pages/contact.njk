@@ -1,0 +1,39 @@
+---
+title: "Contact & Report an Error (Errata)"
+permalink: "/contact/"
+---
+<h1>Contact &amp; Report an Error</h1>
+<p>
+  Spotted a typo, broken equation, or syllabus discrepancy? Submit the form below. (Zero server PHP: submits via {{ site.form.provider }} or your default email client.)
+</p>
+
+<form
+  id="contact-form"
+  class="card"
+  action="{{ site.form.endpoint }}"
+  method="POST"
+>
+  {% if site.form.accessKey %}
+    <input type="hidden" name="access_key" value="{{ site.form.accessKey }}">
+  {% endif %}
+  <label for="contact-name">Your Name</label>
+  <input id="contact-name" name="name" type="text" required autocomplete="name">
+
+  <label for="contact-email">Your Email (for reply)</label>
+  <input id="contact-email" name="email" type="email" required autocomplete="email">
+
+  <label for="contact-subject">Subject / Question ID</label>
+  <input id="contact-subject" name="subject" type="text" required>
+
+  <label for="contact-message">Message / Errata Details</label>
+  <textarea id="contact-message" name="message" rows="5" required></textarea>
+
+  <div class="actions-row">
+    {% if site.form.accessKey %}
+      <button type="submit" class="btn btn--primary">Send Report</button>
+    {% endif %}
+    <a href="mailto:{{ site.contactEmail }}?subject=Shivam%20Explains%20Errata" class="btn">
+      Email Directly ({{ site.contactEmail }})
+    </a>
+  </div>
+</form>

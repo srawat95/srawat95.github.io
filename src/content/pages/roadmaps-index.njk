@@ -1,0 +1,90 @@
+---
+title: "Exam Syllabus Roadmaps"
+description: "Visual, hierarchical syllabus roadmaps for JEE Main, JEE Advanced, NEET, GATE CS, and CSIR-NET Physical Sciences with direct links to chapters and practice."
+permalink: "/roadmaps/"
+---
+{% from "partials/icons.njk" import icon %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">Roadmaps</span>
+</nav>
+
+<header class="roadmap-page-head">
+  <div>
+    <span class="badge">Visual Study Guides</span>
+    <h1>Exam Syllabus Roadmaps</h1>
+    <p class="roadmap-toolbar__sub">
+      Select an exam below to explore its hierarchical syllabus diagram. Cards fill with blue as you cover topics and solve related questions.
+    </p>
+  </div>
+</header>
+
+<div class="card-grid" id="roadmaps-directory-grid">
+  {% for ex in taxonomy.exams %}
+    {% set cfg = exams.byId[ex.id] %}
+    {% set subjCount = 0 %}
+    {% set chCount = 0 %}
+    {% set chKeysStr = '' %}
+    {% set topicKeysStr = '' %}
+    {% set qIdsStr = '' %}
+    {% for pair in nav.examSubjects %}
+      {% if pair.exam.id == ex.id %}
+        {% set subjCount = subjCount + 1 %}
+        {% set chCount = chCount + pair.chapters.length %}
+        {% for ch in pair.chapters %}
+          {% set chKey = pair.subject.id + '/' + ch.id %}
+          {% set chKeysStr = chKeysStr + (',' if chKeysStr else '') + chKey %}
+          {% set chapterTopics = ch.examTopics if ch.examTopics else ch.topics %}
+          {% for t in chapterTopics %}
+            {% set topicKeysStr = topicKeysStr + (',' if topicKeysStr else '') + chKey + '/' + t.id %}
+          {% endfor %}
+          {% for qid in ch.questionIds %}
+            {% set qIdsStr = qIdsStr + (',' if qIdsStr else '') + qid %}
+          {% endfor %}
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+
+    <article
+      class="card roadmap-fill-box"
+      data-roadmap-summary="{{ ex.id }}"
+      data-chapters="{{ chKeysStr }}"
+      data-topics="{{ topicKeysStr }}"
+      data-question-ids="{{ qIdsStr }}"
+    >
+      <div>
+        <div class="actions-row" style="justify-content: space-between;">
+          <span class="badge">{{ ex.shortName }}</span>
+          <span class="badge" data-roadmap-summary-count>0% covered</span>
+        </div>
+        <h2 style="margin: var(--space-2) 0 var(--space-1); font-size: var(--text-lg);">{{ ex.name }}</h2>
+        <p>
+          {{ subjCount }} Subject(s) &middot; {{ chCount }} Chapter(s)
+          {% if cfg %} &middot; {{ cfg.durationMinutes }} min &middot; {{ cfg.totalMarks }} marks{% endif %}
+        </p>
+
+        <div class="actions-row" style="margin-top: var(--space-2);">
+          {% for pair in nav.examSubjects %}
+            {% if pair.exam.id == ex.id %}
+              <span class="badge" data-subject="{{ pair.subject.id }}">{{ pair.subject.name }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="progress-track" style="margin-top: var(--space-3);">
+          <div class="progress-fill" data-roadmap-summary-bar style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="actions-row">
+        <a href="/roadmaps/{{ ex.id }}/" class="btn btn--primary" style="flex: 1 1 auto;">
+          {{ icon('grid', 16) }}
+          <span>Open {{ ex.shortName }} Roadmap</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="/{{ ex.id }}/" class="btn">Exam Pattern</a>
+      </div>
+    </article>
+  {% endfor %}
+</div>

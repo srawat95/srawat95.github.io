@@ -1,0 +1,35 @@
+---
+layout: base.njk
+gridClass: shell-grid--with-sidebar
+hasPractice: true
+hasMath: true
+---
+<section
+  id="practice-root"
+  class="practice-shell"
+  data-subject="{{ practiceSubject or subject or '' }}"
+  data-chapter="{{ practiceChapter or chapter or '' }}"
+  data-exam="{{ practiceExam or examId or '' }}"
+  data-mode="{{ practiceMode or 'chapter' }}"
+>
+  <noscript>
+    <div class="callout callout--warning">
+      <p class="callout__title">JavaScript Required for Interactive Practice</p>
+      {% set nsCh = null %}
+      {% for item in nav.chaptersFlat %}
+        {% if item.subjectId == (practiceSubject or subject) and item.chapterId == (practiceChapter or chapter) %}
+          {% set nsCh = item %}
+        {% endif %}
+      {% endfor %}
+      <p>
+        Please enable JavaScript to use the timer, question palette, and auto-scoring{% if nsCh and nsCh.hasNote %}, or read the
+        <a href="{{ nsCh.noteUrl }}">static chapter notes with sample solutions</a>{% else %}, or browse our <a href="/roadmaps/">syllabus roadmaps</a>{% endif %}.
+      </p>
+    </div>
+  </noscript>
+
+  <div class="question-card" id="practice-loading">
+    <h1>{{ title }}</h1>
+    <p>Loading questions from same-origin chapter bundle...</p>
+  </div>
+</section>

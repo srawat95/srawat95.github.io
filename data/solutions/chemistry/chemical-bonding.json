@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "subject": "chemistry",
+  "chapter": "chemical-bonding",
+  "solutions": {
+    "CHM-BND-000001": {
+      "id": "CHM-BND-000001",
+      "answer": { "correct": ["A"] },
+      "solution": {
+        "en": "Both $\\ce{NH3}$ and $\\ce{NF3}$ are pyramidal ($sp^3$ hybridized with one lone pair). In $\\ce{NH3}$, nitrogen is more electronegative than hydrogen, so the three $\\ce{N-H}$ bond dipoles add upward toward nitrogen—the same direction as the lone-pair orbital dipole ($\\mu \\approx 1.47\\text{ D}$). In $\\ce{NF3}$, fluorine is more electronegative than nitrogen, so the $\\ce{N-F}$ bond dipoles point downward, partially cancelling the lone-pair dipole ($\\mu \\approx 0.24\\text{ D}$)."
+      },
+      "hints": [
+        "Compare the electronegativity of N relative to H and F to find the direction of each bond dipole."
+      ],
+      "commonMistake": "Thinking NF3 has a larger dipole moment solely because the N-F bond is more polar than N-H.",
+      "videoSolution": null
+    },
+    "CHM-BND-000002": {
+      "id": "CHM-BND-000002",
+      "answer": { "correct": ["A"] },
+      "solution": {
+        "en": "Count steric number (bond pairs + lone pairs) around the central atom:\n- $\\ce{SF4}$: 4 bp + 1 lp (equatorial) $\\rightarrow$ **See-saw** (P-2)\n- $\\ce{XeF4}$: 4 bp + 2 lp (axial opposite) $\\rightarrow$ **Square planar** (Q-1)\n- $\\ce{ClF3}$: 3 bp + 2 lp (equatorial) $\\rightarrow$ **T-shaped** (R-4)\n- $\\ce{ICl2-}$: 2 bp + 3 lp (all equatorial) $\\rightarrow$ **Linear** (S-3)"
+      },
+      "hints": [
+        "In trigonal bipyramidal electron geometry (steric number 5), lone pairs always occupy equatorial positions."
+      ],
+      "commonMistake": "Placing lone pairs at axial positions in ClF3 or ICl2-, which leads to incorrect shapes.",
+      "videoSolution": null
+    },
+    "CHM-BND-000003": {
+      "id": "CHM-BND-000003",
+      "answer": { "correct": ["TRUE"] },
+      "solution": {
+        "en": "$\\ce{B2}$ has $10$ electrons. Due to $2s$-$2p$ mixing in light diatomics ($Z \\le 7$), the $\\pi_{2p_x}$ and $\\pi_{2p_y}$ orbitals lie lower in energy than $\\sigma_{2p_z}$:\n$$(\\sigma_{1s})^2 (\\sigma_{1s}^*)^2 (\\sigma_{2s})^2 (\\sigma_{2s}^*)^2 (\\pi_{2p_x}^1 = \\pi_{2p_y}^1)$$\nWith two unpaired electrons by Hund's rule, $\\ce{B2}$ is paramagnetic."
+      },
+      "hints": [
+        "Recall the MO energy ordering for B2, C2, and N2 where pi_2p sits below sigma_2p."
+      ],
+      "commonMistake": "Using the O2/F2 ordering (sigma_2p below pi_2p), which would falsely predict B2 to be diamagnetic.",
+      "videoSolution": null
+    },
+    "CHM-BND-000004": {
+      "id": "CHM-BND-000004",
+      "answer": { "correct": ["2.5", "5/2"], "caseSensitive": false },
+      "solution": {
+        "en": "$\\ce{N2+}$ has $14 - 1 = 13$ electrons. Removing one electron from the HOMO ($\\sigma_{2p_z}$) of $\\ce{N2}$ leaves $N_b = 9$ (or $7$ valence bonding) and $N_a = 4$ (or $2$ valence antibonding) electrons:\n$$\\text{Bond Order} = \\frac{N_b - N_a}{2} = \\frac{9 - 4}{2} = 2.5$$"
+      },
+      "hints": [
+        "N2 has bond order 3; removing a bonding electron lowers bond order by 0.5."
+      ],
+      "commonMistake": "Removing an electron from an antibonding orbital and getting 3.5 instead of 2.5.",
+      "videoSolution": null
+    }
+  }
+}

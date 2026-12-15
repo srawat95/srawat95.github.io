@@ -1,0 +1,8 @@
+dist/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.lighthouseci/
+src/_data/assets.json
+data/manifest.json

@@ -1,0 +1,245 @@
+---
+title: "Design System & Style Guide"
+description: "Living component library, CSS custom properties, subject palette, and accessibility showcase for Shivam Explains."
+permalink: "/styleguide/"
+eleventyExcludeFromCollections: true
+---
+{% from "partials/icons.njk" import icon %}
+
+<section class="reading-measure">
+  <h1>Shivam Explains — Design System (v2)</h1>
+  <p>
+    Single source of truth for colour tokens, spacing (4/8 px grid), typography, accessible subject accents, inline SVG icons, and reusable UI components across light, dark, mobile, and desktop views.
+  </p>
+
+  <div class="card" style="margin-bottom: var(--space-6);">
+    <div class="actions-row" style="justify-content: space-between;">
+      <strong>Preview Controls</strong>
+      <div class="actions-row">
+        <button type="button" class="btn" data-sg-theme="light">Light</button>
+        <button type="button" class="btn" data-sg-theme="dark">Dark</button>
+        <button type="button" class="btn" data-sg-theme="high-contrast">High Contrast</button>
+        <button type="button" class="btn btn--secondary" id="sg-viewport-toggle" aria-pressed="false">
+          Simulate 360px Mobile
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="sg-preview-frame" style="transition: max-width 0.2s ease;">
+
+  <section aria-labelledby="sg-colors">
+    <h2 id="sg-colors">1. Colour Tokens &amp; Subject Palette</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div style="height: 44px; border-radius: var(--radius-sm); background: var(--primary); color: var(--primary-contrast); display: grid; place-items: center; font-weight: 700;">--primary (#2557D6 / #6B9EFF)</div>
+        <p>Primary actions, active indicators, focus rings (&ge; 5.75:1 contrast).</p>
+      </div>
+      <div class="card">
+        <div style="height: 44px; border-radius: var(--radius-sm); background: var(--success-bg); color: var(--success); display: grid; place-items: center; font-weight: 700;">--success / --success-bg</div>
+        <p>Correct answers, completed chapters, streak milestones.</p>
+      </div>
+      <div class="card">
+        <div style="height: 44px; border-radius: var(--radius-sm); background: var(--warning-bg); color: var(--warning); display: grid; place-items: center; font-weight: 700;">--warning / --warning-bg</div>
+        <p>Common mistakes, syllabus verification notices.</p>
+      </div>
+      <div class="card">
+        <div style="height: 44px; border-radius: var(--radius-sm); background: var(--danger-bg); color: var(--danger); display: grid; place-items: center; font-weight: 700;">--danger / --danger-bg</div>
+        <p>Negative marks, destructive actions (delete account).</p>
+      </div>
+    </div>
+
+    <div class="actions-row" style="margin: var(--space-3) 0 var(--space-6);">
+      <span class="badge" data-subject="physics">Physics</span>
+      <span class="badge" data-subject="chemistry">Chemistry</span>
+      <span class="badge" data-subject="mathematics">Mathematics</span>
+      <span class="badge" data-subject="biology">Biology</span>
+      <span class="badge" data-subject="computer-science">Computer Science</span>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-type" class="reading-measure">
+    <h2 id="sg-type">2. Typography &amp; 68ch Reading Measure</h2>
+    <div class="card">
+      <p style="font-size: var(--text-2xl); font-weight: 800; color: var(--text);">Heading XL / Page Title (1.75rem)</p>
+      <p style="font-size: var(--text-xl); font-weight: 700; color: var(--text);">Heading L / Section Title (1.375rem)</p>
+      <p>
+        Body text uses the system UI stack with Devanagari support at <code>1rem</code> (`16px`) and <code>line-height: 1.68</code> constrained to <code>max-width: 68ch</code> so long derivations stay effortless to scan on desktop and mobile.
+      </p>
+      <p style="font-family: var(--font-mono); font-size: var(--text-sm);">Monospace Timer / Code: 02:59:45 &middot; PHY-KIN-000001</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-buttons" style="margin-top: var(--space-6);">
+    <h2 id="sg-buttons">3. Buttons, Chips, Inputs &amp; Toggles (&ge; 44px Touch Targets)</h2>
+    <div class="card">
+      <div class="actions-row">
+        <button type="button" class="btn btn--primary">Primary Action</button>
+        <button type="button" class="btn btn--secondary">Secondary</button>
+        <button type="button" class="btn">Outline</button>
+        <button type="button" class="btn btn--ghost">Ghost</button>
+        <button type="button" class="btn btn--danger">Danger</button>
+        <button type="button" class="icon-btn" aria-label="Bookmark example">{{ icon('bookmark') }}</button>
+      </div>
+
+      <div class="actions-row">
+        <button type="button" class="chip" aria-pressed="true">Active Chip</button>
+        <button type="button" class="chip" aria-pressed="false">Inactive Chip</button>
+        <span class="badge badge--success">{{ icon('check', 14) }} Verified</span>
+        <span class="badge badge--warn">{{ icon('alert', 14) }} Review</span>
+      </div>
+
+      <div class="actions-row">
+        <label style="display: grid; gap: var(--space-1);">
+          <span style="font-size: var(--text-sm); font-weight: 600;">Input (&ge; 16px)</span>
+          <input type="text" placeholder="Enter value...">
+        </label>
+        <label class="toggle-label">
+          <input type="checkbox" class="toggle-switch" checked>
+          <span>Focus Mode Toggle</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-tabs" style="margin-top: var(--space-6);">
+    <h2 id="sg-tabs">4. Tabs, Accordions &amp; Progress Indicators</h2>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Styleguide sample tabs">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-sg-tab="tab-a">Concept</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sg-tab="tab-b">Formulas</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-sg-tab="tab-c">Mistakes</button>
+      </div>
+      <div id="sg-tab-panel" style="padding: var(--space-2) 0;">Tab panel A active: Concept overview.</div>
+
+      <div class="actions-row" style="gap: var(--space-6);">
+        <div style="flex: 1; min-width: 180px;">
+          <p style="margin-bottom: var(--space-1); font-weight: 600;">Chapter Progress (68%)</p>
+          <div class="progress-track"><div class="progress-fill" style="width: 68%;"></div></div>
+        </div>
+        <div class="progress-ring" aria-label="Accuracy 78%">
+          <svg width="64" height="64" viewBox="0 0 64 64">
+            <circle class="progress-ring__track" cx="32" cy="32" r="26" stroke-width="6"/>
+            <circle class="progress-ring__bar" cx="32" cy="32" r="26" stroke-width="6" stroke-dasharray="163.36" stroke-dashoffset="35.9"/>
+          </svg>
+          <span class="progress-ring__label">78%</span>
+        </div>
+      </div>
+
+      <details class="accordion">
+        <summary>Accordion / Collapsible Derivation</summary>
+        <p style="margin-top: var(--space-2);">Smooth disclosure container with 44px touch summary target.</p>
+      </details>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-states" style="margin-top: var(--space-6);">
+    <h2 id="sg-states">5. Callouts, Skeletons, Empty State, Bottom Sheet &amp; Toast</h2>
+    <div class="callout callout--formula">
+      <p class="callout__title">Formula Callout</p>
+      <p>Highlighted key equations and conditions.</p>
+    </div>
+    <div class="callout callout--warning">
+      <p class="callout__title">Common Mistake Callout</p>
+      <p>Frequent exam pitfalls and sign traps.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card" aria-label="Skeleton loader preview">
+        <div class="skeleton" style="width: 40%;"></div>
+        <div class="skeleton" style="width: 90%; height: 24px;"></div>
+        <div class="skeleton" style="width: 70%;"></div>
+      </div>
+      <div class="empty-state">
+        <p style="font-weight: 700; margin-bottom: var(--space-2);">No Bookmarks Yet</p>
+        <p style="margin-bottom: var(--space-4);">Bookmark tough questions during practice to revise them here.</p>
+        <a href="/physics/kinematics/practice/" class="btn btn--primary">Start Practising</a>
+      </div>
+    </div>
+
+    <div class="actions-row" style="margin-top: var(--space-4);">
+      <button type="button" class="btn btn--primary" id="sg-open-sheet">Open Mobile Bottom Sheet</button>
+      <button type="button" class="btn" id="sg-show-toast">Show Toast Notification</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="sg-icons" style="margin-top: var(--space-6);">
+    <h2 id="sg-icons">6. Inline SVG Icon Set (Zero Icon Fonts)</h2>
+    <div class="card">
+      <div class="actions-row" style="gap: var(--space-4);">
+        <span>{{ icon('home') }} home</span>
+        <span>{{ icon('book') }} book</span>
+        <span>{{ icon('target') }} target</span>
+        <span>{{ icon('search') }} search</span>
+        <span>{{ icon('user') }} user</span>
+        <span>{{ icon('sun') }} sun</span>
+        <span>{{ icon('menu') }} menu</span>
+        <span>{{ icon('bookmark') }} bookmark</span>
+        <span>{{ icon('check') }} check</span>
+        <span>{{ icon('alert') }} alert</span>
+        <span>{{ icon('clock') }} clock</span>
+        <span>{{ icon('grid') }} grid</span>
+        <span>{{ icon('focus') }} focus</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<dialog id="sg-sheet" class="se-dialog bottom-sheet" aria-labelledby="sg-sheet-title">
+  <div class="actions-row" style="justify-content: space-between; margin-bottom: var(--space-3);">
+    <h3 id="sg-sheet-title" style="margin: 0;">Sample Bottom Sheet</h3>
+    <button type="button" class="icon-btn" id="sg-close-sheet" aria-label="Close sheet">{{ icon('close') }}</button>
+  </div>
+  <p>On screens below 768 px, dialogs dock to the bottom edge like a native mobile bottom sheet.</p>
+  <button type="button" class="btn btn--primary" id="sg-sheet-ok" style="width: 100%;">Got It</button>
+</dialog>
+
+<div id="sg-toast" class="toast" role="status" aria-live="polite" hidden>
+  <span>Progress saved locally.</span>
+</div>
+
+<script type="module">
+  document.querySelectorAll('[data-sg-theme]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const theme = btn.getAttribute('data-sg-theme');
+      if (theme) document.documentElement.setAttribute('data-theme', theme);
+    });
+  });
+
+  const vpBtn = document.getElementById('sg-viewport-toggle');
+  const frame = document.getElementById('sg-preview-frame');
+  vpBtn?.addEventListener('click', () => {
+    const mobile = vpBtn.getAttribute('aria-pressed') !== 'true';
+    vpBtn.setAttribute('aria-pressed', String(mobile));
+    if (frame) {
+      frame.style.maxWidth = mobile ? '360px' : 'none';
+      frame.style.margin = mobile ? '0 auto' : '0';
+      frame.style.border = mobile ? '2px dashed var(--border-strong)' : '0';
+      frame.style.padding = mobile ? '12px' : '0';
+    }
+  });
+
+  const tabPanel = document.getElementById('sg-tab-panel');
+  document.querySelectorAll('[data-sg-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('[data-sg-tab]').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+      if (tabPanel) tabPanel.textContent = `${tab.textContent} panel active.`;
+    });
+  });
+
+  const sheet = document.getElementById('sg-sheet');
+  document.getElementById('sg-open-sheet')?.addEventListener('click', () => sheet?.showModal());
+  document.getElementById('sg-close-sheet')?.addEventListener('click', () => sheet?.close());
+  document.getElementById('sg-sheet-ok')?.addEventListener('click', () => sheet?.close());
+
+  const toast = document.getElementById('sg-toast');
+  let toastTimer = 0;
+  document.getElementById('sg-show-toast')?.addEventListener('click', () => {
+    if (!toast) return;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => { toast.hidden = true; }, 2500);
+  });
+</script>

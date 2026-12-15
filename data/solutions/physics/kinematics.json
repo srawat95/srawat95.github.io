@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "subject": "physics",
+  "chapter": "kinematics",
+  "solutions": {
+    "PHY-KIN-000001": {
+      "id": "PHY-KIN-000001",
+      "answer": { "correct": ["B"] },
+      "solution": {
+        "en": "Convert speeds to $\\text{m/s}$:\n$$v_A = 72 \\times \\frac{5}{18} = 20\\text{ m/s}, \\quad v_B = 54 \\times \\frac{5}{18} = 15\\text{ m/s}$$\nSince the trains move in opposite directions, the magnitude of relative velocity is:\n$$v_{\\text{rel}} = v_A + v_B = 20 + 15 = 35\\text{ m/s}$$\nTotal relative distance to cross completely is $L_A + L_B = 120 + 90 = 210\\text{ m}$.\n$$t = \\frac{210}{35} = 6\\text{ s}$$",
+        "hi": "दोनों चालों को $\\text{m/s}$ में बदलें:\n$$v_A = 72 \\times \\frac{5}{18} = 20\\text{ m/s}, \\quad v_B = 54 \\times \\frac{5}{18} = 15\\text{ m/s}$$\nविपरीत दिशा में सापेक्ष चाल $v_{\\text{rel}} = 20 + 15 = 35\\text{ m/s}$ तथा कुल तय दूरी $120 + 90 = 210\\text{ m}$ है।\n$$t = \\frac{210}{35} = 6\\text{ s}$$"
+      },
+      "hints": [
+        "Multiply km/h by 5/18 to convert into m/s.",
+        "For trains approaching each other, relative speed is the sum of their speeds and total distance is the sum of their lengths."
+      ],
+      "commonMistake": "Forgetting to add the lengths of both trains or subtracting speeds instead of adding for opposite motion.",
+      "videoSolution": null
+    },
+    "PHY-KIN-000002": {
+      "id": "PHY-KIN-000002",
+      "answer": { "correct": ["A", "C"] },
+      "solution": {
+        "en": "Initial components: $u_x = 20\\cos 30^\\circ = 10\\sqrt{3}\\text{ m/s}$ and $u_y = 20\\sin 30^\\circ = 10\\text{ m/s}$.\n- Maximum height: $H = \\frac{u_y^2}{2g} = \\frac{10^2}{2(10)} = 5\\text{ m}$ (A is correct).\n- Time of flight: $T = \\frac{2u_y}{g} = \\frac{2(10)}{10} = 2\\text{ s}$ (B is incorrect).\n- At the highest point $v_y = 0$, so speed equals $u_x = 10\\sqrt{3}\\text{ m/s}$ (C is correct).\n- Horizontal range: $R = u_x T = 10\\sqrt{3} \\times 2 = 20\\sqrt{3}\\text{ m}$ (D is incorrect)."
+      },
+      "hints": [
+        "Resolve initial velocity into horizontal and vertical components first.",
+        "At the highest point of a projectile, vertical velocity vanishes."
+      ],
+      "commonMistake": "Assuming the speed at the highest point is zero or swapping sin and cos components.",
+      "videoSolution": null
+    },
+    "PHY-KIN-000003": {
+      "id": "PHY-KIN-000003",
+      "answer": { "correct": ["30"] },
+      "solution": {
+        "en": "For zero downstream drift, the upstream component of the boat's velocity must cancel the river velocity $v_r = 3\\text{ m/s}$.\nThus the component perpendicular to the bank is:\n$$v_{\\perp} = \\sqrt{v_b^2 - v_r^2} = \\sqrt{5^2 - 3^2} = 4\\text{ m/s}$$\nTime to cross width $d = 120\\text{ m}$ is:\n$$t = \\frac{120}{4} = 30\\text{ s}$$"
+      },
+      "hints": [
+        "Draw the velocity triangle: boat velocity in still water is the hypotenuse."
+      ],
+      "commonMistake": "Dividing 120 m by 5 m/s (which gives minimum time, not shortest path).",
+      "videoSolution": null
+    },
+    "PHY-KIN-000004": {
+      "id": "PHY-KIN-000004",
+      "answer": { "value": 49.52, "tolerance": 0.05, "unit": "km/h" },
+      "solution": {
+        "en": "For two equal distances covered at speeds $v_1$ and $v_2$, average speed is the harmonic mean:\n$$v_{\\text{avg}} = \\frac{2v_1 v_2}{v_1 + v_2} = \\frac{2 \\times 40 \\times 65}{40 + 65} = \\frac{5200}{105} \\approx 49.52\\text{ km/h}$$"
+      },
+      "hints": [
+        "Average speed equals total distance divided by total time, not the arithmetic mean of speeds."
+      ],
+      "commonMistake": "Taking the arithmetic average (40 + 65) / 2 = 52.5 km/h.",
+      "videoSolution": null
+    },
+    "PHY-KIN-000005": {
+      "id": "PHY-KIN-000005",
+      "answer": { "correct": ["B"] },
+      "solution": {
+        "en": "Integrate acceleration to obtain velocity (with $v(0) = 0$):\n$$v(t) = \\int_0^t (6\\tau - 2)\\,d\\tau = 3t^2 - 2t$$\nIntegrate velocity to obtain position (with $x(0) = 0$):\n$$x(t) = \\int_0^t (3\\tau^2 - 2\\tau)\\,d\\tau = t^3 - t^2$$\nAt $t = 2\\text{ s}$, displacement is $x(2) = 2^3 - 2^2 = 8 - 4 = 4\\text{ m}$."
+      },
+      "hints": [
+        "Since acceleration depends on time, do not use constant-acceleration SUVAT equations; integrate twice."
+      ],
+      "commonMistake": "Applying s = (1/2)at^2 directly using a(2) as if acceleration were constant.",
+      "videoSolution": null
+    }
+  }
+}

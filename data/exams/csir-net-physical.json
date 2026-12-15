@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "csir-net-physical",
+  "name": "CSIR-NET Physical Sciences",
+  "shortName": "CSIR-NET Phy",
+  "durationMinutes": 180,
+  "totalMarks": 200,
+  "verificationNote": "UNVERIFIED — Verify Part A/B/C total questions, maximum attemptable (choose-N-of-M), and negative marking percentages against the latest CSIR-HRDG / NTA Information Bulletin.",
+  "officialSourceUrl": "https://csirnet.nta.ac.in/",
+  "lastVerified": "2026-12-02",
+  "allowedTools": {
+    "virtualCalculator": false,
+    "roughPad": true,
+    "periodicTable": false
+  },
+  "markingSchemes": {
+    "csir-part-a": {
+      "correct": 2,
+      "incorrect": -0.5,
+      "unattempted": 0,
+      "partial": { "mode": "none" }
+    },
+    "csir-part-b": {
+      "correct": 3.5,
+      "incorrect": -0.875,
+      "unattempted": 0,
+      "partial": { "mode": "none" }
+    },
+    "csir-part-c": {
+      "correct": 5,
+      "incorrect": -1.25,
+      "unattempted": 0,
+      "partial": { "mode": "none" }
+    }
+  },
+  "sections": [
+    {
+      "id": "part-b",
+      "name": "Part B (Subject — Choose 20 of 25)",
+      "subject": "physics",
+      "questionCount": 25,
+      "maxAttempt": 20,
+      "questionTypes": ["mcq_single"],
+      "markingSchemeRef": "csir-part-b"
+    },
+    {
+      "id": "part-c",
+      "name": "Part C (Analytical — Choose 20 of 30)",
+      "subject": "physics",
+      "questionCount": 30,
+      "maxAttempt": 20,
+      "questionTypes": ["mcq_single"],
+      "markingSchemeRef": "csir-part-c"
+    }
+  ]
+}

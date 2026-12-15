@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "neet",
+  "name": "NEET (UG)",
+  "shortName": "NEET",
+  "durationMinutes": 180,
+  "totalMarks": 720,
+  "verificationNote": "UNVERIFIED — Verify current Section A/B format, duration (180 vs 200 min), and optional question rules against the latest NTA NEET (UG) Information Bulletin.",
+  "officialSourceUrl": "https://neet.nta.nic.in/",
+  "lastVerified": "2026-12-02",
+  "allowedTools": {
+    "virtualCalculator": false,
+    "roughPad": true,
+    "periodicTable": false
+  },
+  "markingSchemes": {
+    "neet": {
+      "correct": 4,
+      "incorrect": -1,
+      "unattempted": 0,
+      "partial": { "mode": "none" }
+    }
+  },
+  "sections": [
+    {
+      "id": "neet-physics",
+      "name": "Physics",
+      "subject": "physics",
+      "questionCount": 45,
+      "maxAttempt": 45,
+      "questionTypes": ["mcq_single", "assertion_reason", "match", "true_false"],
+      "markingSchemeRef": "neet"
+    },
+    {
+      "id": "neet-chemistry",
+      "name": "Chemistry",
+      "subject": "chemistry",
+      "questionCount": 45,
+      "maxAttempt": 45,
+      "questionTypes": ["mcq_single", "assertion_reason", "match", "true_false", "fill_blank"],
+      "markingSchemeRef": "neet"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+---
+layout: base.njk
+gridClass: shell-grid--note
+hasMath: true
+---
+{% set tocItems = content | extractToc %}
+{% set chapterKey = subject + '/' + chapter %}
+{% set sampleItems = manifest.sampleQuestionsByChapter[chapterKey] %}
+
+<article
+  data-pagefind-body
+  data-note-url="{{ page.url }}"
+  data-note-title="{{ title | escape }}"
+>
+  <nav class="breadcrumbs no-print" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/formula-sheets/{{ subject }}/">{{ subject | capitalize }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ title }}</span>
+  </nav>
+
+  <header>
+    <h1>{{ title }}</h1>
+    <div class="note-meta">
+      <span><strong>Read time:</strong> {{ content | readingTime }} min</span>
+      <span><strong>Level:</strong> {{ level | capitalize }}</span>
+      <span><strong>Version:</strong> {{ version }}</span>
+      <span><strong>Reviewed:</strong> {{ lastReviewed | readableDate }} by <a href="/about/#author-{{ (reviewer or author) | slugify }}">{{ reviewer or author }}</a></span>
+      <span class="badge badge--warn">Verify against latest official syllabus</span>
+      {% for ex in exam %}
+        <a href="/{{ ex }}/" class="badge">{{ ex | upper }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="actions-row no-print" style="margin-bottom: 1rem;">
+      <a href="/{{ subject }}/{{ chapter }}/practice/" class="btn btn--primary">
+        Practice {{ chapter | replace('-', ' ') | capitalize }} Questions
+      </a>
+      <button
+        type="button"
+        class="btn"
+        id="mark-chapter-done-btn"
+        data-chapter-key="{{ chapterKey }}"
+        aria-pressed="false"
+      >Mark Completed</button>
+      <button type="button" class="btn" id="print-note-btn">Print / Save PDF</button>
+      {% if language == 'hi' and translationOf %}
+        <a href="{{ translationOf }}" class="btn">Read in English</a>
+      {% elif hindiVersion %}
+        <a href="{{ hindiVersion }}" class="btn">हिंदी में पढ़ें</a>
+      {% endif %}
+      <a
+        href="/contact/?errata={{ page.url | urlencode }}&title={{ title | urlencode }}"
+        class="btn"
+      >Report Error (Errata)</a>
+    </div>
+  </header>
+
+  {% if prerequisites and prerequisites.length > 0 %}
+    <div class="callout callout--note">
+      <p class="callout__title">Prerequisites</p>
+      <p>Before studying this chapter, make sure you are comfortable with: {{ prerequisites | join(', ') }}.</p>
+    </div>
+  {% endif %}
+
+  {% if tocItems.length > 0 %}
+    <nav class="toc-panel toc-panel--mobile no-print" aria-label="Table of contents">
+      <strong>On this page</strong>
+      <ul class="toc-list">
+        {% for item in tocItems %}
+          <li class="toc-lvl-{{ item.level }}"><a href="#{{ item.id }}">{{ item.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+  {% endif %}
+
+  <div class="note-body reading-measure">
+    {{ content | safe }}
+  </div>
+
+  {% if sampleItems and sampleItems.length > 0 %}
+    <section aria-labelledby="sample-questions-heading" style="margin-top: 2rem;">
+      <h2 id="sample-questions-heading">Sample Practice Questions (With Solutions)</h2>
+      <p class="no-print">
+        Try these representative problems here, or launch the timed
+        <a href="/{{ subject }}/{{ chapter }}/practice/">interactive practice runner</a>
+        with full question palette, hints, and progress tracking.
+      </p>
+      {% for item in sampleItems %}
+        <div class="question-card" style="margin-bottom: 1rem;">
+          <p><strong>Q{{ loop.index }} ({{ item.question.id }}):</strong></p>
+          <div>{{ item.question.language.en.statement | renderMd | safe }}</div>
+          {% if item.question.language.en.options %}
+            <div
+              class="static-sample-quiz"
+              data-correct="{{ item.solution.answer.correct | join(',') if item.solution and item.solution.answer and item.solution.answer.correct else '' }}"
+            >
+              {% for opt in item.question.language.en.options %}
+                <button type="button" class="btn quick-opt-btn" data-opt="{{ opt.id }}">
+                  <strong>{{ opt.id }}.</strong>&nbsp;<span>{{ opt.text | renderMdInline | safe }}</span>
+                </button>
+              {% endfor %}
+              <p class="sample-quiz-feedback" aria-live="polite" style="margin: 0.35rem 0; font-weight: 600;"></p>
+            </div>
+          {% endif %}
+          {% if item.solution %}
+            <details class="collapsible-solution">
+              <summary>Show Answer &amp; Solution</summary>
+              <div class="collapsible-solution__body">
+                <p>
+                  <strong>Answer:</strong>
+                  {% if item.solution.answer.correct %}
+                    {{ item.solution.answer.correct | join(', ') }}
+                  {% elif item.solution.answer.value !== undefined %}
+                    {{ item.solution.answer.value }} &plusmn; {{ item.solution.answer.tolerance }} {{ item.solution.answer.unit or '' }}
+                  {% elif item.solution.answer.range %}
+                    {{ item.solution.answer.range[0] }} to {{ item.solution.answer.range[1] }}
+                  {% endif %}
+                </p>
+                {{ item.solution.solution.en | renderMd | safe }}
+              </div>
+            </details>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  {% if sources and sources.length > 0 %}
+    <section style="margin-top: 1.5rem;">
+      <h2>References &amp; Official Sources</h2>
+      <ul>
+        {% for src in sources %}
+          <li>{{ src }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if changelog and changelog.length > 0 %}
+    <details class="collapsible-solution no-print" style="margin-top: 1.25rem;">
+      <summary>Revision History ({{ changelog.length }})</summary>
+      <ul>
+        {% for entry in changelog %}
+          <li><strong>v{{ entry.version }}</strong> ({{ entry.date }}): {{ entry.note }}</li>
+        {% endfor %}
+      </ul>
+    </details>
+  {% endif %}
+
+  {# Prev / Next chapter navigation #}
+  <nav class="actions-row no-print" aria-label="Chapter navigation" style="justify-content: space-between; margin-top: 2rem;">
+    {% for ch in nav.chaptersFlat %}
+      {% if ch.subjectId == subject and ch.chapterId == chapter %}
+        {% set prevCh = nav.chaptersFlat[loop.index0 - 1] %}
+        {% set nextCh = nav.chaptersFlat[loop.index0 + 1] %}
+        {% if prevCh %}
+          <a href="{{ prevCh.chapterUrl }}" class="btn">&larr; {{ prevCh.chapterName }}</a>
+        {% else %}
+          <span></span>
+        {% endif %}
+        {% if nextCh %}
+          <a href="{{ nextCh.chapterUrl }}" class="btn">{{ nextCh.chapterName }} &rarr;</a>
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  </nav>
+</article>
+
+{% if tocItems.length > 0 %}
+  <aside class="toc-panel toc-panel--desktop no-print" aria-label="Desktop table of contents">
+    <strong>On this page</strong>
+    <ul class="toc-list">
+      {% for item in tocItems %}
+        <li class="toc-lvl-{{ item.level }}"><a href="#{{ item.id }}">{{ item.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+{% endif %}

@@ -1,0 +1,37 @@
+---
+pagination:
+  data: nav.subjects
+  size: 1
+  alias: subj
+permalink: "/formula-sheets/{{ subj.id }}/"
+eleventyComputed:
+  title: "{{ subj.name }} Formula Sheets & Chapters"
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="/formula-sheets/">Formula Sheets</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ subj.name }}</span>
+</nav>
+
+<h1>{{ subj.name }}</h1>
+<div class="card-grid">
+  {% for ch in subj.chapters %}
+    <article class="card" data-subject="{{ subj.id }}">
+      <div>
+        <h3>{{ ch.name }}</h3>
+        <p>{{ ch.topics.length }} topic(s) &middot; {{ ch.exams | join(', ') | upper }}</p>
+      </div>
+      <div class="actions-row">
+        {% if ch.hasNote %}
+          <a href="/{{ subj.id }}/{{ ch.id }}/#quick-revision-formula-sheet" class="btn btn--primary">Formula Sheet &amp; Notes</a>
+          <a href="{{ ch.practiceUrl }}" class="btn">Practice</a>
+        {% else %}
+          <a href="{{ ch.practiceUrl }}" class="btn btn--primary">Practice ({{ ch.questionCount }} Qs)</a>
+          <span class="badge">Notes Soon</span>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>

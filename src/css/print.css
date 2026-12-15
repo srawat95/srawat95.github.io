@@ -1,0 +1,46 @@
+/* ==========================================================================
+   Print & Save-as-PDF Stylesheet
+   ========================================================================== */
+@media print {
+  .site-header,
+  .sidebar,
+  .toc-panel,
+  .site-footer,
+  .practice-bottombar,
+  .no-print,
+  .video-facade {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  .shell-grid {
+    display: block !important;
+    padding: 0 !important;
+  }
+
+  details.collapsible-solution {
+    border: 1px solid #888;
+  }
+
+  details.collapsible-solution > * {
+    display: block !important;
+  }
+
+  .callout,
+  .question-card {
+    break-inside: avoid;
+    border-color: #666;
+    background: #fafafa !important;
+  }
+
+  a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+  }
+}

@@ -1,0 +1,41 @@
+---
+pagination:
+  data: nav.examSubjects
+  size: 1
+  alias: pair
+permalink: "/{{ pair.exam.id }}/{{ pair.subject.id }}/"
+eleventyComputed:
+  title: "{{ pair.exam.shortName }} {{ pair.subject.name }} — Chapters & Practice"
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="/{{ pair.exam.id }}/">{{ pair.exam.shortName }}</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ pair.subject.name }}</span>
+</nav>
+
+<h1>{{ pair.exam.name }} &mdash; {{ pair.subject.name }}</h1>
+
+<div class="card-grid">
+  {% for ch in pair.chapters %}
+    <article class="card" data-subject="{{ pair.subject.id }}">
+      <div>
+        <h3>{{ ch.name }}</h3>
+        {% if ch.weightageByExam and ch.weightageByExam[pair.exam.id] %}
+          <p><strong>Weightage:</strong> {{ ch.weightageByExam[pair.exam.id] }}</p>
+        {% endif %}
+        <p>{{ ch.topics.length }} topic(s) &middot; {{ ch.questionCount }} Qs</p>
+      </div>
+      <div class="actions-row">
+        {% if ch.hasNote %}
+          <a href="{{ ch.noteUrl }}" class="btn btn--primary">Read Notes</a>
+          <a href="{{ ch.practiceUrl }}" class="btn">Practice</a>
+        {% else %}
+          <a href="{{ ch.practiceUrl }}" class="btn btn--primary">Practice ({{ ch.questionCount }} Qs)</a>
+          <span class="badge">Notes Soon</span>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</div>

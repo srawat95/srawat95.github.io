@@ -1,0 +1,123 @@
+---
+title: "Shivam Explains — Notes, PYQs & Practice for JEE, NEET, GATE & CSIR-NET"
+description: "Structured study notes, interactive STEM labs, visual syllabus roadmaps, and exam-accurate mock & PYQ practice for JEE Main/Advanced, NEET, GATE, and CSIR-NET."
+permalink: "/"
+---
+{% from "partials/icons.njk" import icon %}
+<section class="hero-card">
+  <div class="hero-grid">
+    <div>
+      <span class="badge">JEE &middot; NEET &middot; GATE &middot; CSIR-NET</span>
+      <h1 style="margin: var(--space-2) 0 var(--space-2);">Master Concepts. Practice Like the Real Exam.</h1>
+      <p style="margin: 0; color: var(--text-muted); max-width: 56ch;">
+        Calm, structured study notes paired with visual syllabus roadmaps, interactive simulations, and timed mock &amp; PYQ practice.
+      </p>
+      <div class="actions-row" style="margin-top: var(--space-4);">
+        <a href="/physics/kinematics/" class="btn btn--primary">Start Reading: Kinematics</a>
+        <a href="/roadmaps/" class="btn btn--secondary">Explore Syllabus Roadmaps &rarr;</a>
+        <a href="/mock/" class="btn">Mock Test Builder</a>
+      </div>
+    </div>
+
+    <aside class="hero-aside" aria-label="Platform highlights">
+      <div class="hero-metric">
+        <span>Exam Tracks</span>
+        <strong>{{ taxonomy.exams.length }} Exams</strong>
+      </div>
+      <div class="hero-metric">
+        <span>Published Questions</span>
+        <strong>{{ manifest.totals.published }} Qs</strong>
+      </div>
+      <div class="hero-metric">
+        <span>Interactive Roadmaps</span>
+        <strong>Live Progress Fill</strong>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{# Live User Stats Dashboard populated after sign-in #}
+<section aria-label="Your Study Dashboard" id="home-stats-strip" class="stats-strip" hidden>
+  <div class="stat-tile">
+    <span class="stat-tile__val" id="stat-attempted">0</span>
+    <span class="stat-tile__lbl">Questions Practiced</span>
+  </div>
+  <div class="stat-tile">
+    <span class="stat-tile__val" id="stat-accuracy">0%</span>
+    <span class="stat-tile__lbl">Overall Accuracy</span>
+  </div>
+  <div class="stat-tile">
+    <span class="stat-tile__val" id="stat-bookmarks">0</span>
+    <span class="stat-tile__lbl">Saved Bookmarks</span>
+  </div>
+  <div class="stat-tile">
+    <span class="stat-tile__val" id="stat-goal-text">0 / 20</span>
+    <span class="stat-tile__lbl">Daily Goal Progress</span>
+    <div class="progress-track" style="margin-top: 0.35rem;">
+      <div class="progress-fill" id="stat-goal-bar" style="width: 0%;"></div>
+    </div>
+  </div>
+</section>
+
+<div id="continue-reading-slot"></div>
+
+<section aria-label="Quick study tools" class="quick-tools-grid">
+  <a href="/roadmaps/" class="quick-tool-tile">
+    <div class="quick-tool-tile__head">{{ icon('grid', 17) }}<span>Syllabus Roadmaps</span></div>
+    <p>Visual chapter &amp; topic tree that fills blue as you progress.</p>
+  </a>
+  <a href="/mock/" class="quick-tool-tile">
+    <div class="quick-tool-tile__head">{{ icon('clock', 17) }}<span>Mock Test Builder</span></div>
+    <p>Exam-pattern timing, negative marking, and NAT keypad.</p>
+  </a>
+  <a href="/pyq/" class="quick-tool-tile">
+    <div class="quick-tool-tile__head">{{ icon('target', 17) }}<span>PYQ Archive</span></div>
+    <p>Original solutions, hints, and common mistake callouts.</p>
+  </a>
+  <a href="/formula-sheets/" class="quick-tool-tile">
+    <div class="quick-tool-tile__head">{{ icon('bookmark', 17) }}<span>Formula Sheets</span></div>
+    <p>Clean high-yield equation summaries for quick revision.</p>
+  </a>
+</section>
+
+<section aria-labelledby="chapters-heading" style="margin-top: 1.25rem;">
+  <div class="actions-row" style="justify-content: space-between; margin-bottom: 0.75rem;">
+    <h2 id="chapters-heading" style="margin: 0;">Study Chapters</h2>
+    <div class="actions-row" id="home-subject-filters" role="group" aria-label="Filter chapters by subject">
+      <button type="button" class="exam-pill" data-filter-subject="all" aria-pressed="true">All</button>
+      {% for subj in taxonomy.subjects %}
+        <button type="button" class="exam-pill" data-filter-subject="{{ subj.id }}" aria-pressed="false">{{ subj.name }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card-grid" id="home-chapters-grid">
+    {% for ch in nav.chaptersFlat %}
+      <article
+        class="card"
+        data-subject="{{ ch.subjectId }}"
+        data-chapter-key="{{ ch.subjectId }}/{{ ch.chapterId }}"
+      >
+        <div>
+          <div class="actions-row" style="justify-content: space-between;">
+            <span class="badge" data-subject="{{ ch.subjectId }}">{{ ch.subjectName }}</span>
+            <div class="actions-row">
+              <span class="badge">{{ ch.questionCount }} Qs</span>
+              <span class="badge badge--success" data-complete-badge hidden>Completed</span>
+            </div>
+          </div>
+          <h3 style="margin-top: 0.55rem;">{{ ch.chapterName }}</h3>
+          <p>{{ ch.topics.length }} topic(s) &middot; {{ ch.exams | join(', ') | upper }}</p>
+        </div>
+        <div class="actions-row">
+          {% if ch.hasNote %}
+            <a href="{{ ch.noteUrl }}" class="btn btn--primary">Read Notes</a>
+            <a href="{{ ch.practiceUrl }}" class="btn">Practice</a>
+          {% else %}
+            <a href="{{ ch.practiceUrl }}" class="btn btn--primary">Practice ({{ ch.questionCount }} Qs)</a>
+            <span class="badge">Notes Soon</span>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,39 @@
+<dialog id="auth-dialog" class="se-dialog" aria-labelledby="auth-dialog-title">
+  <div class="actions-row" style="justify-content: space-between;">
+    <h2 id="auth-dialog-title" style="margin: 0;">Sync Your Progress (Optional)</h2>
+    <button type="button" class="icon-btn" id="auth-dialog-close" aria-label="Close sign-in dialog">✕</button>
+  </div>
+
+  <p>
+    Study freely on this device without signing in.
+    Sign in with Google only if you want to back up and sync bookmarks, streaks, and test history across devices.
+  </p>
+
+  <div id="inapp-browser-warning" class="callout callout--warning" hidden>
+    <p class="callout__title">In-App Browser Detected</p>
+    <p>
+      Google blocks sign-in inside Instagram, WhatsApp, Facebook, or Telegram browsers.
+      Please tap the menu and choose <strong>Open in Chrome / Safari</strong>.
+    </p>
+    <button type="button" class="btn" id="copy-page-url">Copy Page Link</button>
+  </div>
+
+  <div id="auth-consent-wrap" style="margin: 0.75rem 0;">
+    <label style="display: flex; align-items: flex-start; gap: 0.5rem;">
+      <input type="checkbox" id="auth-consent-checkbox" style="min-height: 20px; width: 20px; height: 20px; margin-top: 2px;">
+      <span>
+        I agree to the <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>
+        (only name, email, and study progress IDs are stored; under-18 users need parent/guardian consent — <em>needs legal review</em>).
+      </span>
+    </label>
+  </div>
+
+  <div id="auth-status-msg" aria-live="polite" style="margin: 0.5rem 0; color: var(--text-muted);"></div>
+
+  <div class="actions-row">
+    <button type="button" class="btn btn--primary" id="google-signin-btn">
+      Continue with Google
+    </button>
+    <button type="button" class="btn" id="auth-guest-continue">Continue as Guest</button>
+  </div>
+</dialog>

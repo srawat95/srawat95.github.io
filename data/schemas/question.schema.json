@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shivamexplains.com/schemas/question.schema.json",
+  "title": "Shivam Explains Chapter Question Bundle",
+  "type": "object",
+  "required": ["schemaVersion", "subject", "chapter", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "subject": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "chapter": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "questions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/question" }
+    }
+  },
+  "$defs": {
+    "localizedContent": {
+      "type": "object",
+      "required": ["statement"],
+      "additionalProperties": false,
+      "properties": {
+        "statement": { "type": "string", "minLength": 5 },
+        "paragraphText": { "type": "string", "minLength": 10 },
+        "assertion": { "type": "string", "minLength": 3 },
+        "reason": { "type": "string", "minLength": 3 },
+        "matchColumns": {
+          "type": "object",
+          "required": ["left", "right"],
+          "additionalProperties": false,
+          "properties": {
+            "left": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["id", "text"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "text": { "type": "string" }
+                }
+              }
+            },
+            "right": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["id", "text"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "type": "string" },
+                  "text": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["id", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "text": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "schemaVersion",
+        "type",
+        "exams",
+        "subject",
+        "chapter",
+        "topics",
+        "difficulty",
+        "source",
+        "language",
+        "marking",
+        "timeSeconds",
+        "conceptsTested",
+        "images",
+        "status",
+        "createdAt",
+        "updatedAt",
+        "reviewedBy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z]{3}-[A-Z]{3}-\\d{6}$" },
+        "schemaVersion": { "type": "integer", "const": 1 },
+        "type": {
+          "type": "string",
+          "enum": [
+            "mcq_single",
+            "mcq_multi",
+            "integer",
+            "numerical",
+            "nat",
+            "msq",
+            "assertion_reason",
+            "match",
+            "paragraph",
+            "true_false",
+            "fill_blank"
+          ]
+        },
+        "exams": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        },
+        "subject": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "chapter": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "topics": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }
+        },
+        "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "source": {
+          "type": "object",
+          "required": ["kind", "copyrightReview"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "type": "string", "enum": ["pyq", "original", "adapted"] },
+            "exam": { "type": "string" },
+            "year": { "type": "integer", "minimum": 1970, "maximum": 2100 },
+            "shift": { "type": "string" },
+            "copyrightReview": { "type": "string", "enum": ["pending", "cleared"] }
+          }
+        },
+        "language": {
+          "type": "object",
+          "required": ["en"],
+          "additionalProperties": false,
+          "properties": {
+            "en": { "$ref": "#/$defs/localizedContent" },
+            "hi": { "$ref": "#/$defs/localizedContent" }
+          }
+        },
+        "paragraphId": { "type": ["string", "null"] },
+        "marking": {
+          "type": "object",
+          "required": ["ref"],
+          "additionalProperties": false,
+          "properties": {
+            "ref": { "type": "string", "minLength": 1 },
+            "override": {
+              "type": "object",
+              "properties": {
+                "correct": { "type": "number" },
+                "incorrect": { "type": "number" },
+                "unattempted": { "type": "number" }
+              }
+            }
+          }
+        },
+        "timeSeconds": { "type": "integer", "minimum": 10, "maximum": 1800 },
+        "conceptsTested": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["src", "alt"],
+            "additionalProperties": false,
+            "properties": {
+              "src": { "type": "string", "pattern": "^/img/" },
+              "alt": { "type": "string", "minLength": 5 },
+              "width": { "type": "integer", "minimum": 1 },
+              "height": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "isBonus": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "review", "published", "deprecated"] },
+        "deprecationReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date" },
+        "updatedAt": { "type": "string", "format": "date" },
+        "reviewedBy": { "type": "string", "minLength": 2 }
+      }
+    }
+  }
+}

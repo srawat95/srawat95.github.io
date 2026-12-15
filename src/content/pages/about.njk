@@ -1,0 +1,17 @@
+---
+title: "About Shivam Explains"
+permalink: "/about/"
+---
+<h1>About Shivam Explains</h1>
+<p>
+  <strong>Shivam Explains</strong> is built for Indian students preparing for competitive science and engineering examinations (JEE Main, JEE Advanced, NEET, GATE, and CSIR-NET), designed to stay fast, clear, and accessible on any mobile or desktop screen.
+</p>
+
+<h2>Authors &amp; Reviewers</h2>
+{% for author in collections.authors %}
+  <article class="card" id="author-{{ author.data.slug }}">
+    <h3>{{ author.data.name }}</h3>
+    <p><strong>Role:</strong> {{ author.data.role }} &middot; <strong>Subjects:</strong> {{ author.data.subjects | join(', ') }}</p>
+    <div>{{ author.templateContent | safe }}</div>
+  </article>
+{% endfor %}

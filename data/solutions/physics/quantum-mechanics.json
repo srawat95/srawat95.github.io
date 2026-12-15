@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "subject": "physics",
+  "chapter": "quantum-mechanics",
+  "solutions": {
+    "PHY-QNT-000001": {
+      "id": "PHY-QNT-000001",
+      "answer": { "correct": ["B"] },
+      "solution": {
+        "en": "For a 1D harmonic oscillator, $E_n = \\left(n + \\frac{1}{2}\\right)\\hbar\\omega$, so $E_0 = \\frac{1}{2}\\hbar\\omega$ and $E_2 = \\frac{5}{2}\\hbar\\omega$.\nUsing the probabilities $P(0) = \\left|\\frac{1}{\\sqrt{5}}\\right|^2 = \\frac{1}{5}$ and $P(2) = \\left|\\frac{2}{\\sqrt{5}}\\right|^2 = \\frac{4}{5}$:\n$$\\langle H \\rangle = \\frac{1}{5}\\left(\\frac{1}{2}\\hbar\\omega\\right) + \\frac{4}{5}\\left(\\frac{5}{2}\\hbar\\omega\\right) = \\left(\\frac{1}{10} + 2\\right)\\hbar\\omega = 2.1\\hbar\\omega$$"
+      },
+      "hints": [
+        "Remember zero-point energy (1/2) hbar omega in E_n."
+      ],
+      "commonMistake": "Using amplitudes instead of squared amplitudes for probabilities, or omitting the zero-point energy.",
+      "videoSolution": null
+    }
+  }
+}

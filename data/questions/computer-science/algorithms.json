@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "subject": "computer-science",
+  "chapter": "algorithms",
+  "questions": [
+    {
+      "id": "CSC-ALG-000001",
+      "schemaVersion": 1,
+      "type": "msq",
+      "exams": ["gate-cs"],
+      "subject": "computer-science",
+      "chapter": "algorithms",
+      "topics": ["asymptotic-analysis", "graph-algorithms"],
+      "difficulty": 3,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "Which of the following statements regarding standard algorithm complexities and correctness are TRUE?",
+          "options": [
+            { "id": "A", "text": "The recurrence $T(n) = 2T(n/2) + n\\log n$ solves to $T(n) = \\Theta(n\\log^2 n)$." },
+            { "id": "B", "text": "The worst-case running time of Randomized Quicksort is $\\Theta(n\\log n)$." },
+            { "id": "C", "text": "Building a binary max-heap from an unsorted array of $n$ elements takes $\\Theta(n)$ time." },
+            { "id": "D", "text": "Dijkstra's single-source shortest path algorithm always produces correct distances when negative-weight edges exist without negative cycles." }
+          ]
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "gate-msq-nat-2" },
+      "timeSeconds": 120,
+      "conceptsTested": ["Extended Master Theorem", "Build-Heap analysis", "Dijkstra greedy invariant"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    },
+    {
+      "id": "CSC-ALG-000002",
+      "schemaVersion": 1,
+      "type": "nat",
+      "exams": ["gate-cs"],
+      "subject": "computer-science",
+      "chapter": "algorithms",
+      "topics": ["graph-algorithms"],
+      "difficulty": 2,
+      "source": {
+        "kind": "original",
+        "copyrightReview": "cleared"
+      },
+      "language": {
+        "en": {
+          "statement": "Consider a complete undirected graph $K_5$ on vertex set $V = \\{1, 2, 3, 4, 5\\}$ where the weight of every edge $(i, j)$ with $i \\ne j$ is given by $w(i, j) = |i - j| + 2$. What is the total weight of a Minimum Spanning Tree (MST) of this graph?"
+        }
+      },
+      "paragraphId": null,
+      "marking": { "ref": "gate-msq-nat-1" },
+      "timeSeconds": 90,
+      "conceptsTested": ["Kruskal's algorithm", "Minimum Spanning Tree edge count"],
+      "images": [],
+      "status": "published",
+      "createdAt": "2026-12-02",
+      "updatedAt": "2026-12-02",
+      "reviewedBy": "Shivam"
+    }
+  ]
+}

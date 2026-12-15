@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-15T03:18:59.069Z",
+  "totals": {
+    "questions": 12,
+    "published": 12,
+    "byExam": {
+      "neet": 5,
+      "jee-main": 6,
+      "gate-cs": 2,
+      "jee-advanced": 3,
+      "csir-net-physical": 1
+    },
+    "bySubject": {
+      "chemistry": 4,
+      "computer-science": 2,
+      "physics": 6
+    },
+    "byChapter": {
+      "chemistry/chemical-bonding": 4,
+      "computer-science/algorithms": 2,
+      "physics/kinematics": 5,
+      "physics/quantum-mechanics": 1
+    },
+    "byDifficulty": {
+      "1": 2,
+      "2": 6,
+      "3": 4
+    },
+    "byType": {
+      "assertion_reason": 1,
+      "match": 1,
+      "true_false": 1,
+      "fill_blank": 1,
+      "msq": 1,
+      "nat": 1,
+      "mcq_single": 2,
+      "mcq_multi": 1,
+      "integer": 1,
+      "numerical": 1,
+      "paragraph": 1
+    }
+  },
+  "chapters": [
+    {
+      "subject": "chemistry",
+      "chapter": "chemical-bonding",
+      "questionFile": "/data/questions/chemistry/chemical-bonding.json",
+      "solutionFile": "/data/solutions/chemistry/chemical-bonding.json",
+      "questionCount": 4,
+      "totalCount": 4,
+      "questionBytes": 5187,
+      "solutionBytes": 3313,
+      "questionHash": "a4295b176d74",
+      "solutionHash": "e34db5a13be1"
+    },
+    {
+      "subject": "computer-science",
+      "chapter": "algorithms",
+      "questionFile": "/data/questions/computer-science/algorithms.json",
+      "solutionFile": "/data/solutions/computer-science/algorithms.json",
+      "questionCount": 2,
+      "totalCount": 2,
+      "questionBytes": 2571,
+      "solutionBytes": 1770,
+      "questionHash": "cafa34bd4f65",
+      "solutionHash": "f70189bf4927"
+    },
+    {
+      "subject": "physics",
+      "chapter": "kinematics",
+      "questionFile": "/data/questions/physics/kinematics.json",
+      "solutionFile": "/data/solutions/physics/kinematics.json",
+      "questionCount": 5,
+      "totalCount": 5,
+      "questionBytes": 7167,
+      "solutionBytes": 4558,
+      "questionHash": "b985d063d30c",
+      "solutionHash": "82f125ada79e"
+    },
+    {
+      "subject": "physics",
+      "chapter": "quantum-mechanics",
+      "questionFile": "/data/questions/physics/quantum-mechanics.json",
+      "solutionFile": "/data/solutions/physics/quantum-mechanics.json",
+      "questionCount": 1,
+      "totalCount": 1,
+      "questionBytes": 1493,
+      "solutionBytes": 1007,
+      "questionHash": "f8ec200f04f8",
+      "solutionHash": "233a66165fe8"
+    }
+  ]
+}

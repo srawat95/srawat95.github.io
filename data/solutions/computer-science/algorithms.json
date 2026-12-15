@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "subject": "computer-science",
+  "chapter": "algorithms",
+  "solutions": {
+    "CSC-ALG-000001": {
+      "id": "CSC-ALG-000001",
+      "answer": { "correct": ["A", "C"] },
+      "solution": {
+        "en": "- **A is TRUE:** By the extended Master Theorem with $a=2, b=2, n^{\\log_b a} = n$ and $f(n) = n\\log^1 n$, we get $T(n) = \\Theta(n\\log^2 n)$.\n- **B is FALSE:** Randomized Quicksort has *expected* time $\\Theta(n\\log n)$, but its worst-case time remains $\\Theta(n^2)$.\n- **C is TRUE:** Bottom-up `Build-Heap` performs $\\sum_{h=0}^{\\lfloor \\log n \\rfloor} \\lceil n / 2^{h+1} \\rceil O(h) = O(n)$ work, hence $\\Theta(n)$.\n- **D is FALSE:** Dijkstra's greedy relaxation assumes non-negative edge weights and can fail even when no negative cycles exist."
+      },
+      "hints": [
+        "Distinguish between expected time and worst-case time for Randomized Quicksort."
+      ],
+      "commonMistake": "Confusing expected complexity with worst-case complexity in option B.",
+      "videoSolution": null
+    },
+    "CSC-ALG-000002": {
+      "id": "CSC-ALG-000002",
+      "answer": { "range": [12, 12] },
+      "solution": {
+        "en": "Any spanning tree of a $5$-vertex graph has $V - 1 = 4$ edges. The minimum possible edge weight in $K_5$ occurs when $|i - j| = 1$, giving $w(i, j) = 1 + 2 = 3$.\nThe path $1 - 2 - 3 - 4 - 5$ connects all $5$ vertices using $4$ edges of weight $3$ each.\nThus, minimum spanning tree weight $= 4 \\times 3 = 12$."
+      },
+      "hints": [
+        "How many edges are in a spanning tree of 5 vertices, and what is the smallest possible edge weight?"
+      ],
+      "commonMistake": "Summing 5 edges instead of 4, or picking edges with |i - j| = 0.",
+      "videoSolution": null
+    }
+  }
+}

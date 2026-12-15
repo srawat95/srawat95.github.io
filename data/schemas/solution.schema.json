@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shivamexplains.com/schemas/solution.schema.json",
+  "title": "Shivam Explains Chapter Solution Bundle",
+  "type": "object",
+  "required": ["schemaVersion", "subject", "chapter", "solutions"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "subject": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "chapter": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "solutions": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[A-Z]{3}-[A-Z]{3}-\\d{6}$" },
+      "additionalProperties": { "$ref": "#/$defs/solution" }
+    }
+  },
+  "$defs": {
+    "answerFormat": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["correct"],
+          "additionalProperties": false,
+          "properties": {
+            "correct": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "caseSensitive": { "type": "boolean" },
+            "isBonus": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["value", "tolerance"],
+          "additionalProperties": false,
+          "properties": {
+            "value": { "type": "number" },
+            "tolerance": { "type": "number", "minimum": 0 },
+            "unit": { "type": "string" },
+            "isBonus": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["range"],
+          "additionalProperties": false,
+          "properties": {
+            "range": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": { "type": "number" }
+            },
+            "unit": { "type": "string" },
+            "isBonus": { "type": "boolean" }
+          }
+        }
+      ]
+    },
+    "solution": {
+      "type": "object",
+      "required": ["id", "answer", "solution", "hints", "commonMistake", "videoSolution"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Z]{3}-[A-Z]{3}-\\d{6}$" },
+        "answer": { "$ref": "#/$defs/answerFormat" },
+        "solution": {
+          "type": "object",
+          "required": ["en"],
+          "additionalProperties": false,
+          "properties": {
+            "en": { "type": "string", "minLength": 10 },
+            "hi": { "type": "string", "minLength": 10 }
+          }
+        },
+        "hints": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 3 }
+        },
+        "commonMistake": { "type": "string" },
+        "videoSolution": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "provider": { "type": "string", "enum": ["youtube"] },
+            "videoId": { "type": "string" },
+            "title": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

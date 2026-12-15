@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 1,
+  "lastVerified": "2026-12-02",
+  "verificationNote": "UNVERIFIED — Verify chapter/topic weightage and inclusion/exclusion against the latest official syllabus notifications from NTA, IITs, GATE, and CSIR.",
+  "exams": [
+    {
+      "id": "jee-main",
+      "name": "JEE Main",
+      "shortName": "JEE Main",
+      "family": "jee",
+      "sourceUrl": "https://jeemain.nta.ac.in/",
+      "lastVerified": "2026-12-02",
+      "syllabusStatus": "Verify against latest NTA JEE Main Information Bulletin"
+    },
+    {
+      "id": "jee-advanced",
+      "name": "JEE Advanced",
+      "shortName": "JEE Adv",
+      "family": "jee",
+      "sourceUrl": "https://jeeadv.ac.in/",
+      "lastVerified": "2026-12-02",
+      "syllabusStatus": "Verify against latest organizing IIT JEE Advanced syllabus PDF"
+    },
+    {
+      "id": "neet",
+      "name": "NEET (UG)",
+      "shortName": "NEET",
+      "family": "neet",
+      "sourceUrl": "https://neet.nta.nic.in/",
+      "lastVerified": "2026-12-02",
+      "syllabusStatus": "Verify against latest NTA / NMC NEET (UG) syllabus"
+    },
+    {
+      "id": "gate-cs",
+      "name": "GATE Computer Science & Information Technology",
+      "shortName": "GATE CS",
+      "family": "gate",
+      "sourceUrl": "https://gate2026.iitg.ac.in/",
+      "lastVerified": "2026-12-02",
+      "syllabusStatus": "Verify against current year organizing IIT/IISc GATE CS syllabus"
+    },
+    {
+      "id": "csir-net-physical",
+      "name": "CSIR-NET Physical Sciences",
+      "shortName": "CSIR-NET Phy",
+      "family": "csir-net",
+      "sourceUrl": "https://csirnet.nta.ac.in/",
+      "lastVerified": "2026-12-02",
+      "syllabusStatus": "Verify against latest CSIR-HRDG / NTA Physical Sciences syllabus"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "physics",
+      "code": "PHY",
+      "name": "Physics",
+      "nameHi": "भौतिक विज्ञान",
+      "chapters": [
+        {
+          "id": "kinematics",
+          "code": "KIN",
+          "name": "Kinematics",
+          "nameHi": "शुद्धगतिकी",
+          "exams": ["jee-main", "jee-advanced", "neet"],
+          "weightageByExam": {
+            "jee-main": "Medium (~4-6%, verify against recent shifts)",
+            "jee-advanced": "Medium (~4-6%, often combined with dynamics)",
+            "neet": "Medium (~4-6%, verify against recent papers)"
+          },
+          "syllabusStatus": "Verify against latest official syllabus",
+          "prerequisites": [],
+          "topics": [
+            {
+              "id": "motion-in-1d",
+              "name": "Motion in One Dimension",
+              "nameHi": "एकविमीय गति",
+              "exams": ["jee-main", "jee-advanced", "neet"],
+              "subtopics": [
+                { "id": "kinematic-equations", "name": "Kinematic Equations & Calculus Forms" },
+                { "id": "motion-graphs", "name": "Position, Velocity & Acceleration Graphs" }
+              ]
+            },
+            {
+              "id": "relative-motion",
+              "name": "Relative Motion",
+              "nameHi": "सापेक्ष गति",
+              "exams": ["jee-main", "jee-advanced", "neet"],
+              "subtopics": [
+                { "id": "relative-velocity-1d", "name": "Relative Velocity in 1D" },
+                { "id": "river-boat-rain", "name": "River-Boat & Rain-Umbrella Problems" }
+              ]
+            },
+            {
+              "id": "projectile-motion",
+              "name": "Projectile Motion",
+              "nameHi": "प्रक्षेप्य गति",
+              "exams": ["jee-main", "jee-advanced", "neet"],
+              "subtopics": [
+                { "id": "ground-to-ground", "name": "Ground-to-Ground Projectile" },
+                { "id": "inclined-plane-projectile", "name": "Projectile on an Inclined Plane" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "quantum-mechanics",
+          "code": "QNT",
+          "name": "Quantum Mechanics",
+          "nameHi": "क्वांटम यांत्रिकी",
+          "exams": ["csir-net-physical"],
+          "weightageByExam": {
+            "csir-net-physical": "High (~15-20%, verify against latest CSIR-NET distribution)"
+          },
+          "syllabusStatus": "Verify against latest CSIR-HRDG Physical Sciences syllabus",
+          "prerequisites": [],
+          "topics": [
+            {
+              "id": "operators-and-commutators",
+              "name": "Operators, Eigenstates & Commutators",
+              "exams": ["csir-net-physical"],
+              "subtopics": [
+                { "id": "harmonic-oscillator", "name": "1D Harmonic Oscillator & Ladder Operators" },
+                { "id": "perturbation-theory", "name": "Time-Independent Perturbation Theory" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "code": "CHM",
+      "name": "Chemistry",
+      "nameHi": "रसायन विज्ञान",
+      "chapters": [
+        {
+          "id": "chemical-bonding",
+          "code": "BND",
+          "name": "Chemical Bonding & Molecular Structure",
+          "nameHi": "रासायनिक आबंधन तथा आण्विक संरचना",
+          "exams": ["jee-main", "jee-advanced", "neet"],
+          "weightageByExam": {
+            "jee-main": "High (~6-8%, verify against recent shifts)",
+            "jee-advanced": "High (~6-9%, verify against recent papers)",
+            "neet": "High (~6-8%, verify against recent papers)"
+          },
+          "syllabusStatus": "Verify against latest official syllabus",
+          "prerequisites": [],
+          "topics": [
+            {
+              "id": "vsepr-hybridization",
+              "name": "VSEPR Theory & Hybridization",
+              "nameHi": "VSEPR सिद्धांत एवं संकरण",
+              "exams": ["jee-main", "jee-advanced", "neet"],
+              "subtopics": [
+                { "id": "molecular-geometry", "name": "Molecular Geometry & Bond Angles" },
+                { "id": "dipole-moment", "name": "Dipole Moment & Polarity" }
+              ]
+            },
+            {
+              "id": "molecular-orbital-theory",
+              "name": "Molecular Orbital Theory (MOT)",
+              "nameHi": "आण्विक कक्षक सिद्धांत",
+              "exams": ["jee-main", "jee-advanced", "neet"],
+              "subtopics": [
+                { "id": "bond-order-magnetism", "name": "Bond Order & Magnetic Behaviour" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computer-science",
+      "code": "CSC",
+      "name": "Computer Science & IT",
+      "chapters": [
+        {
+          "id": "algorithms",
+          "code": "ALG",
+          "name": "Algorithms",
+          "exams": ["gate-cs"],
+          "weightageByExam": {
+            "gate-cs": "Medium-High (~7-10%, verify against recent GATE CS papers)"
+          },
+          "syllabusStatus": "Verify against latest GATE CS syllabus",
+          "prerequisites": [],
+          "topics": [
+            {
+              "id": "asymptotic-analysis",
+              "name": "Asymptotic Analysis & Recurrences",
+              "exams": ["gate-cs"],
+              "subtopics": [
+                { "id": "master-theorem", "name": "Master Theorem & Complexity Classes" }
+              ]
+            },
+            {
+              "id": "graph-algorithms",
+              "name": "Graph Algorithms",
+              "exams": ["gate-cs"],
+              "subtopics": [
+                { "id": "shortest-paths-mst", "name": "Shortest Paths & Minimum Spanning Trees" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

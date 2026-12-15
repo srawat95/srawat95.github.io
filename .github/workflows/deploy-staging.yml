@@ -1,0 +1,43 @@
+name: Deploy Staging Preview (Cloudflare Pages)
+
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+jobs:
+  deploy-staging:
+    name: Build & Deploy to Cloudflare Pages Staging
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build staging /dist
+        env:
+          ELEVENTY_ENV: staging
+          SITE_URL: ${{ vars.STAGING_SITE_URL || 'https://staging.shivamexplains.pages.dev' }}
+          FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+          FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+          FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
+          FORM_ACCESS_KEY: ${{ vars.FORM_ACCESS_KEY }}
+          ANALYTICS_TOKEN: ${{ vars.ANALYTICS_TOKEN }}
+        run: npm run build
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CF_API_TOKEN }}
+          accountId: ${{ secrets.CF_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=shivam-explains-staging --branch=${{ github.ref_name }}

@@ -1,0 +1,110 @@
+# ==============================================================================
+# Shivam Explains — InfinityFree Apache Configuration (.htaccess)
+# Also compatible with standard Apache hosts. Portable static files work
+# identically on Cloudflare Pages / Netlify / GitHub Pages (with host headers).
+# ==============================================================================
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# Block access to hidden dotfiles (.env, .git, .htaccess, etc.)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Explicit MIME types
+AddType application/json .json
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+AddType application/javascript .mjs .js
+AddType image/svg+xml .svg
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS and canonical apex domain (www.shivamexplains.com -> shivamexplains.com)
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} ^www\.shivamexplains\.com$ [NC]
+  RewriteRule ^ https://shivamexplains.com%{REQUEST_URI} [R=301,L]
+
+  # BEGIN AUTO REDIRECTS
+  # END AUTO REDIRECTS
+
+  # --- Dynamic PHP Admin & Content Fallbacks (InfinityFree Apache) ---
+  RewriteRule ^(admin|assets|data|img|fonts|pagefind)/ - [L]
+  RewriteRule \.php$ - [L]
+
+  # Live Roadmaps rendered from server /data/taxonomy.json + /data/questions/
+  RewriteCond %{DOCUMENT_ROOT}/roadmaps-viewer.php -f
+  RewriteRule ^roadmaps/?$ /roadmaps-viewer.php [L,QSA]
+  RewriteCond %{DOCUMENT_ROOT}/roadmaps-viewer.php -f
+  RewriteRule ^roadmaps/([a-z0-9-]+)/?$ /roadmaps-viewer.php?exam=$1 [L,QSA]
+
+  # Dynamically authored/updated notes in /data/notes/ take priority when published
+  RewriteCond %{DOCUMENT_ROOT}/data/notes/en/$1/$2.json -f
+  RewriteRule ^([a-z0-9-]+)/([a-z0-9-]+)/?$ /notes-viewer.php?lang=en&subject=$1&chapter=$2 [L,QSA]
+  RewriteCond %{DOCUMENT_ROOT}/data/notes/hi/$1/$2.json -f
+  RewriteRule ^hi/([a-z0-9-]+)/([a-z0-9-]+)/?$ /notes-viewer.php?lang=hi&subject=$1&chapter=$2 [L,QSA]
+
+  # Live Exam & Subject hubs backed by live /data/taxonomy.json + /data/exams/
+  RewriteCond %{DOCUMENT_ROOT}/exam-viewer.php -f
+  RewriteCond %{DOCUMENT_ROOT}/data/exams/$1.json -f
+  RewriteRule ^([a-z0-9-]+)/?$ /exam-viewer.php?exam=$1 [L,QSA]
+
+  RewriteCond %{DOCUMENT_ROOT}/exam-viewer.php -f
+  RewriteCond %{DOCUMENT_ROOT}/data/exams/$1.json -f
+  RewriteRule ^([a-z0-9-]+)/([a-z0-9-]+)/?$ /exam-viewer.php?exam=$1&subject=$2 [L,QSA]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([a-z0-9-]+)/([a-z0-9-]+)/practice/?$ /practice-viewer.php?subject=$1&chapter=$2 [L,QSA]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^([a-z0-9-]+)/([a-z0-9-]+)/?$ /notes-viewer.php?lang=en&subject=$1&chapter=$2 [L,QSA]
+
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^hi/([a-z0-9-]+)/([a-z0-9-]+)/?$ /notes-viewer.php?lang=hi&subject=$1&chapter=$2 [L,QSA]
+</IfModule>
+
+# Compression (Brotli where supported, Gzip fallback)
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css application/javascript application/json application/manifest+json image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json application/manifest+json image/svg+xml application/xml
+</IfModule>
+
+# Caching strategy
+<IfModule mod_headers.c>
+  # Security headers
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Strict CSP: allow only self, Pagefind WASM, Google/Firebase auth & Firestore, Web3Forms/Formspree, Cloudflare Analytics
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://apis.google.com https://www.gstatic.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://lh3.googleusercontent.com; font-src 'self'; worker-src 'self'; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://api.web3forms.com https://formspree.io https://cloudflareinsights.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com https://formspree.io;"
+
+  # Long-term immutable caching for content-hashed assets & fonts
+  <FilesMatch "\.(css|js|mjs|woff2|svg|png|webp|avif)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  # Service Worker must never be aggressively cached
+  <Files "sw.js">
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </Files>
+
+  # Short caching for JSON data payloads (purged on deploy when behind Cloudflare)
+  <FilesMatch "\.(json|webmanifest)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+
+  # Short/no-cache for HTML documents
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>

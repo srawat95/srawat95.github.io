@@ -1,0 +1,72 @@
+---
+pagination:
+  data: taxonomy.exams
+  size: 1
+  alias: exam
+permalink: "/{{ exam.id }}/"
+eleventyComputed:
+  title: "{{ exam.name }} — Notes, Syllabus & Practice"
+  description: "Structured chapters, syllabus status, and exam-realistic practice for {{ exam.name }}."
+---
+{% set cfg = exams.byId[exam.id] %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ exam.name }}</span>
+</nav>
+
+<h1>{{ exam.name }}</h1>
+
+<div class="callout callout--warning">
+  <p class="callout__title">Verify Against Official Notification</p>
+  <p>{{ cfg.verificationNote if cfg else exam.syllabusStatus }}</p>
+  <p>Official portal: <a href="{{ exam.sourceUrl }}" rel="noopener noreferrer">{{ exam.sourceUrl }}</a> (last checked: {{ exam.lastVerified }})</p>
+</div>
+
+{% if cfg %}
+  <h2>Exam Pattern Snapshot</h2>
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Section</th>
+          <th>Questions</th>
+          <th>Max Attempt</th>
+          <th>Question Types</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for sec in cfg.sections %}
+          <tr>
+            <td>{{ sec.name }}</td>
+            <td>{{ sec.questionCount }}</td>
+            <td>{{ sec.maxAttempt }}</td>
+            <td>{{ sec.questionTypes | join(', ') }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Duration:</strong> {{ cfg.durationMinutes }} minutes &middot;
+    <strong>Total Marks:</strong> {{ cfg.totalMarks }} &middot;
+    <strong>Virtual Calculator:</strong> {{ "Allowed" if cfg.allowedTools.virtualCalculator else "Not Allowed" }}
+  </p>
+{% endif %}
+
+<h2>Subjects for {{ exam.shortName }}</h2>
+<div class="card-grid">
+  {% for pair in nav.examSubjects %}
+    {% if pair.exam.id == exam.id %}
+      <article class="card">
+        <div>
+          <h3>{{ pair.subject.name }}</h3>
+          <p>{{ pair.chapters.length }} chapter(s) mapped</p>
+        </div>
+        <div class="actions-row">
+          <a href="/{{ exam.id }}/{{ pair.subject.id }}/" class="btn btn--primary">Open {{ pair.subject.name }}</a>
+        </div>
+      </article>
+    {% endif %}
+  {% endfor %}
+</div>

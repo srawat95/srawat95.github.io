@@ -1,0 +1,278 @@
+---
+pagination:
+  data: taxonomy.exams
+  size: 1
+  alias: exam
+permalink: "/roadmaps/{{ exam.id }}/"
+eleventyComputed:
+  title: "{{ exam.name }} — Interactive Syllabus Roadmap"
+  description: "Hierarchical interactive syllabus roadmap for {{ exam.name }} linking directly to chapters, notes, topics, and practice sets."
+---
+{% from "partials/icons.njk" import icon %}
+{% set cfg = exams.byId[exam.id] %}
+{% set totalExamSubjects = 0 %}
+{% set totalExamChapters = 0 %}
+{% for pair in nav.examSubjects %}
+  {% if pair.exam.id == exam.id %}
+    {% set totalExamSubjects = totalExamSubjects + 1 %}
+    {% set totalExamChapters = totalExamChapters + pair.chapters.length %}
+  {% endif %}
+{% endfor %}
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">Home</a>
+  <span aria-hidden="true">/</span>
+  <a href="/roadmaps/">Roadmaps</a>
+  <span aria-hidden="true">/</span>
+  <span aria-current="page">{{ exam.name }}</span>
+</nav>
+
+<nav class="actions-row" aria-label="Switch exam roadmap" style="margin-bottom: var(--space-3);">
+  {% for ex in taxonomy.exams %}
+    <a
+      href="/roadmaps/{{ ex.id }}/"
+      class="exam-pill"
+      {% if ex.id == exam.id %}aria-current="page"{% endif %}
+    >{{ ex.shortName }}</a>
+  {% endfor %}
+</nav>
+
+<header class="roadmap-page-head">
+  <div>
+    <span class="badge">{{ exam.shortName }} Syllabus Roadmap</span>
+    <h1>{{ exam.name }} Roadmap</h1>
+    {% if cfg %}
+      <p class="roadmap-page-meta">
+        <span><strong>{{ totalExamSubjects }}</strong> subject(s)</span>
+        <span aria-hidden="true">&middot;</span>
+        <span><strong>{{ totalExamChapters }}</strong> chapter(s)</span>
+        <span aria-hidden="true">&middot;</span>
+        <span><strong>{{ cfg.durationMinutes }} min</strong> / <strong>{{ cfg.totalMarks }}</strong> marks</span>
+      </p>
+    {% endif %}
+  </div>
+  <div class="actions-row">
+    <a href="/mock/?exam={{ exam.id }}" class="btn btn--secondary">
+      {{ icon('target', 16) }}
+      <span>Take {{ exam.shortName }} Mock</span>
+    </a>
+    <a href="/{{ exam.id }}/" class="btn">Exam Pattern</a>
+  </div>
+</header>
+
+<details class="accordion roadmap-notice">
+  <summary>Verify Against Official {{ exam.shortName }} Notification (checked {{ exam.lastVerified }})</summary>
+  <div style="padding-bottom: var(--space-3);">
+    <p style="margin: 0 0 var(--space-2);">{{ cfg.verificationNote if cfg else exam.syllabusStatus }}</p>
+    <p style="margin: 0;">Official portal: <a href="{{ exam.sourceUrl }}" rel="noopener noreferrer">{{ exam.sourceUrl }}</a></p>
+  </div>
+</details>
+
+<section class="roadmap-shell" id="syllabus-roadmap" data-exam-id="{{ exam.id }}" aria-labelledby="roadmap-heading">
+  <div class="roadmap-toolbar">
+    <div class="roadmap-toolbar__top">
+      <div>
+        <h2 id="roadmap-heading" style="margin: 0;">Interactive Hierarchical Syllabus</h2>
+        <p class="roadmap-toolbar__sub">
+          Boxes fill with blue as you cover topics and solve related questions. Click any chapter or topic to open it.
+        </p>
+      </div>
+      <div class="roadmap-progress-box">
+        <div class="actions-row" style="justify-content: space-between;">
+          <span style="font-size: var(--text-xs); font-weight: 700; color: var(--text-muted);">Syllabus Coverage</span>
+          <span class="badge" id="roadmap-progress-badge">0% covered</span>
+        </div>
+        <div class="progress-track" style="margin-top: var(--space-1);">
+          <div class="progress-fill" id="roadmap-progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap-toolbar__controls">
+      <div style="flex: 1 1 240px; min-width: 0;">
+        <label for="roadmap-filter-input" class="sr-only">Filter chapters and topics in this syllabus</label>
+        <input
+          type="search"
+          id="roadmap-filter-input"
+          placeholder="Filter chapters or topics (e.g. Kinematics, VSEPR, Quantum)..."
+          style="width: 100%;"
+        >
+      </div>
+      <div class="actions-row" id="roadmap-subject-filters" role="group" aria-label="Filter diagram by subject">
+        <button type="button" class="chip" data-roadmap-subject="all" aria-pressed="true">All Subjects</button>
+        {% if totalExamSubjects > 1 %}
+          {% for pair in nav.examSubjects %}
+            {% if pair.exam.id == exam.id %}
+              <button type="button" class="chip" data-roadmap-subject="{{ pair.subject.id }}" aria-pressed="false">{{ pair.subject.name }}</button>
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </div>
+      <div class="actions-row" id="roadmap-status-filters" role="group" aria-label="Filter diagram by completion status">
+        <button type="button" class="chip" data-roadmap-status="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-roadmap-status="pending" aria-pressed="false">Remaining</button>
+        <button type="button" class="chip" data-roadmap-status="done" aria-pressed="false">Done</button>
+        <button type="button" class="btn btn--ghost" id="roadmap-toggle-all" aria-pressed="true">Collapse Topics</button>
+      </div>
+    </div>
+
+    <div class="roadmap-legend" aria-label="Roadmap diagram key">
+      <span class="roadmap-legend__item">
+        <span class="roadmap-legend__swatch roadmap-legend__swatch--chapter" aria-hidden="true"></span>
+        <span>Chapter Hub</span>
+      </span>
+      <span class="roadmap-legend__item">
+        <span class="roadmap-legend__swatch roadmap-legend__swatch--fill" aria-hidden="true"></span>
+        <span>Blue Fill = Covered Topics + Questions</span>
+      </span>
+      <span class="roadmap-legend__item">
+        <span class="roadmap-legend__swatch roadmap-legend__swatch--topic" aria-hidden="true"></span>
+        <span>Topic &amp; Subtopics</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="roadmap-canvas">
+    <div class="roadmap-root roadmap-fill-box" id="roadmap-root-box">
+      <span class="badge" id="roadmap-root-pct">0% mastered</span>
+      <strong>{{ exam.name }}</strong>
+      <span class="roadmap-root__meta">{{ totalExamSubjects }} Subject(s) &middot; {{ totalExamChapters }} Chapter(s)</span>
+    </div>
+
+    <div class="roadmap-tree">
+      {% for pair in nav.examSubjects %}
+        {% if pair.exam.id == exam.id %}
+          <section
+            class="roadmap-subject"
+            data-roadmap-subject-group="{{ pair.subject.id }}"
+            data-subject="{{ pair.subject.id }}"
+            aria-labelledby="subj-node-{{ pair.subject.id }}"
+          >
+            <div class="roadmap-subject-header">
+              <div class="roadmap-subject-node roadmap-fill-box" data-subject="{{ pair.subject.id }}">
+                <div class="actions-row" style="justify-content: space-between; width: 100%;">
+                  <span class="badge" data-subject="{{ pair.subject.id }}">{{ pair.subject.code }}</span>
+                  <span class="badge" data-subject-pct>0%</span>
+                </div>
+                <h3 id="subj-node-{{ pair.subject.id }}" style="margin: var(--space-1) 0 0;">{{ pair.subject.name }}</h3>
+                <a href="/{{ exam.id }}/{{ pair.subject.id }}/" class="btn btn--ghost roadmap-subject-hub-link">
+                  <span>Open {{ pair.subject.name }} Hub</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="roadmap-tier-list">
+              {% for ch in pair.chapters %}
+                {% set chapterTopics = ch.examTopics if ch.examTopics else ch.topics %}
+                {% set topicCount = chapterTopics.length %}
+                {% set halfUp = (topicCount + (topicCount % 2)) / 2 %}
+                {% set chKey = pair.subject.id + '/' + ch.id %}
+                {% set chSearch = ch.name + ' ' + pair.subject.name + ' ' + ch.code %}
+                {% for t in chapterTopics %}
+                  {% set chSearch = chSearch + ' ' + t.name %}
+                  {% for s in t.subtopics %}{% set chSearch = chSearch + ' ' + s.name %}{% endfor %}
+                {% endfor %}
+
+                <div
+                  class="roadmap-tier"
+                  data-chapter-tier="{{ chKey }}"
+                  data-subject="{{ pair.subject.id }}"
+                  data-question-ids="{{ ch.questionIds | join(',') }}"
+                  data-search="{{ chSearch | lower }}"
+                  data-completed="false"
+                  style="--rm-rows: {{ halfUp if halfUp > 0 else 1 }};"
+                >
+                  <article class="roadmap-chapter-card roadmap-fill-box" data-subject="{{ pair.subject.id }}">
+                    <div class="roadmap-chapter-card__meta">
+                      <span class="badge" data-subject="{{ pair.subject.id }}">{{ ch.code }}</span>
+                      <span class="badge" data-chapter-pct>0%</span>
+                      {% if ch.weightageByExam and ch.weightageByExam[exam.id] %}
+                        <span class="badge badge--warn">{{ ch.weightageByExam[exam.id] | truncate(30, true, '...') }}</span>
+                      {% endif %}
+                      <button
+                        type="button"
+                        class="roadmap-done-btn"
+                        data-roadmap-done="{{ chKey }}"
+                        aria-pressed="false"
+                      >Mark Done</button>
+                    </div>
+
+                    <a href="{{ ch.chapterUrl }}" class="btn btn--primary roadmap-chapter-cta">
+                      <span class="roadmap-btn-label">{{ ch.name }}</span>
+                      <span class="roadmap-btn-arrow" aria-hidden="true">&rarr;</span>
+                    </a>
+
+                    <div class="roadmap-chapter-card__foot">
+                      {% if ch.hasNote %}
+                        <a href="{{ ch.noteUrl }}" class="btn btn--secondary roadmap-sub-btn">Read Notes</a>
+                        <a href="{{ ch.practiceUrl }}" class="btn roadmap-sub-btn">Practice ({{ ch.questionCount }} Qs)</a>
+                      {% else %}
+                        <a href="{{ ch.practiceUrl }}" class="btn btn--secondary roadmap-sub-btn">Practice ({{ ch.questionCount }} Qs)</a>
+                        <span class="badge">Notes Soon</span>
+                      {% endif %}
+                      {% if topicCount > 0 %}
+                        <button
+                          type="button"
+                          class="btn btn--ghost roadmap-topics-toggle"
+                          data-roadmap-topics-toggle
+                          aria-expanded="true"
+                        >Topics ({{ topicCount }})</button>
+                      {% endif %}
+                    </div>
+                  </article>
+
+                  {% for topic in chapterTopics %}
+                    {% set side = 'left' if (loop.index0 % 2 == 0) else 'right' %}
+                    {% set rowNum = ((loop.index0 - (loop.index0 % 2)) / 2) + 1 %}
+                    {% set topicSearch = topic.name %}
+                    {% for sub in topic.subtopics %}{% set topicSearch = topicSearch + ' ' + sub.name %}{% endfor %}
+
+                    <div
+                      class="roadmap-topic-node roadmap-topic-node--{{ side }} roadmap-fill-box"
+                      data-side="{{ side }}"
+                      data-roadmap-topic-branch
+                      data-topic-key="{{ chKey }}/{{ topic.id }}"
+                      data-chapter-key="{{ chKey }}"
+                      data-question-ids="{{ topic.questionIds | join(',') }}"
+                      data-search="{{ topicSearch | lower }}"
+                      style="--rm-row: {{ rowNum }};"
+                    >
+                      <a href="{{ ch.chapterUrl }}" class="roadmap-topic-link">
+                        <span class="roadmap-topic-link__title">{{ topic.name }}</span>
+                        <span class="roadmap-topic-link__go" aria-hidden="true">&rarr;</span>
+                      </a>
+                      {% if topic.subtopics and topic.subtopics.length > 0 %}
+                        <ul class="roadmap-subtopics" aria-label="{{ topic.name }} subtopics">
+                          {% for sub in topic.subtopics %}
+                            <li>
+                              <a href="{{ ch.chapterUrl }}" class="roadmap-subtopic-chip">{{ sub.name }}</a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      {% endif %}
+                      <div class="roadmap-topic-node__foot">
+                        <span class="badge" data-topic-pct>0%</span>
+                        <button
+                          type="button"
+                          class="roadmap-topic-done-btn"
+                          data-roadmap-topic-done="{{ chKey }}/{{ topic.id }}"
+                          aria-pressed="false"
+                        >Cover Topic</button>
+                      </div>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endfor %}
+            </div>
+          </section>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="empty-state" id="roadmap-empty-state" hidden>
+      <p style="margin: 0 0 var(--space-3); font-weight: 700;">No syllabus chapters or topics match this filter.</p>
+      <button type="button" class="btn btn--primary" id="roadmap-reset-filters">Reset Syllabus Filters</button>
+    </div>
+  </div>
+</section>

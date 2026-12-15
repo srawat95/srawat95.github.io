@@ -1,0 +1,23 @@
+---
+title: "Previous Year Questions (PYQs) & Practice Sets"
+permalink: "/pyq/"
+---
+<h1>Previous Year Questions &amp; Chapter Sets</h1>
+<p>
+  Every question includes original step-by-step solutions, common mistake warnings, and official exam/year/shift attribution where applicable.
+</p>
+<div class="card-grid" id="pyq-chapters-grid">
+  {% for ch in nav.chaptersFlat %}
+    <article class="card" data-subject="{{ ch.subjectId }}" data-exams="{{ ch.exams | join(',') }}">
+      <div>
+        <div class="actions-row" style="justify-content: space-between;">
+          <span class="badge" data-subject="{{ ch.subjectId }}">{{ ch.subjectName }}</span>
+          <span class="badge">{{ ch.questionCount }} Qs</span>
+        </div>
+        <h3 style="margin-top: 0.45rem;">{{ ch.chapterName }}</h3>
+        <p>Exams: {{ ch.exams | join(', ') | upper }}</p>
+      </div>
+      <a href="{{ ch.practiceUrl }}?mode=pyq" class="btn btn--primary">Practice {{ ch.chapterName }}</a>
+    </article>
+  {% endfor %}
+</div>
